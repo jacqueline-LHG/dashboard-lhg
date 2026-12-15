@@ -8,8 +8,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;color:#FFF8EC}
-body{background:radial-gradient(ellipse at 60% 35%,#1A6A40 0%,#0F4A2C 45%,#082A19 100%)}
-/* rayos de luz diagonales */
+body{background:radial-gradient(ellipse at 55% 45%,#1A6A40 0%,#0F4A2C 45%,#082A19 100%)}
 .rayos{position:fixed;inset:0;pointer-events:none;
   background:repeating-linear-gradient(118deg,transparent 0 46px,rgba(255,240,190,.045) 46px 48px,transparent 48px 120px);
   -webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 75%);mask-image:linear-gradient(100deg,transparent 35%,#000 75%)}
@@ -25,18 +24,39 @@ body{background:radial-gradient(ellipse at 60% 35%,#1A6A40 0%,#0F4A2C 45%,#082A1
 .monito{width:100%;display:block}
 .cuerpo{margin-top:-.4vh;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
 .orn{width:100%;height:100%;display:block}
-.arbol{position:fixed;left:-1vw;bottom:-2vh;height:82vh;z-index:2;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.arbol{position:fixed;left:-2vw;bottom:-2vh;height:62vh;z-index:5;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
 
-.wrap{position:relative;z-index:5;height:100%;display:grid;grid-template-rows:17vh auto 1fr auto;justify-items:center;padding:0 0 2.2vh 0}
-h1{grid-row:2;font-family:'Great Vibes',cursive;font-weight:400;font-size:9vh;line-height:1.05;color:#F6D77F;
-   text-shadow:0 0 18px rgba(246,215,127,.45),0 3px 6px rgba(0,0,0,.5);transition:opacity .7s;margin-top:-1vh}
-.photo{grid-row:3;min-height:0;display:flex;align-items:center;justify-content:center;width:100%;padding:1vh 0}
-.frame{height:100%;padding:1.1vh;border-radius:14px;margin-left:12vw;
-  background:linear-gradient(135deg,#FFF1B8,#C9962F 30%,#FFE7A3 50%,#A8761E 70%,#F3D27A);
-  box-shadow:0 0 0 2px rgba(255,241,184,.5),0 18px 40px rgba(0,0,0,.55),0 0 40px rgba(246,215,127,.25)}
-.frame img{height:100%;max-width:62vw;object-fit:contain;display:block;border-radius:8px;transition:opacity 1s;background:#0B2E1C}
-.missing{display:none;margin-left:12vw;padding:6vh 4vw;border:2px dashed #E9B949;border-radius:14px;font-size:2.2vh;text-align:center}
-footer{grid-row:4;display:flex;align-items:center;gap:2vw;margin-left:12vw}
+h1{position:fixed;top:13vh;left:0;right:22vw;text-align:center;z-index:5;font-family:'Great Vibes',cursive;font-weight:400;font-size:9vh;line-height:1.1;color:#F6D77F;
+   text-shadow:0 0 18px rgba(246,215,127,.45),0 3px 6px rgba(0,0,0,.5);transition:opacity .7s}
+
+/* Desfile */
+.desfile{position:fixed;left:0;right:22vw;top:29vh;height:50vh;z-index:4;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.cinta{position:absolute;top:3.2vh;left:0;display:flex;gap:2vw;height:44vh;animation:avanza linear infinite;will-change:transform}
+@keyframes avanza{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tarj{height:100%;flex:0 0 auto;animation:paso 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes paso{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(2deg) translateY(-1vh)}}
+.tarj img{height:100%;display:block;border-radius:12px;border:.5vh solid #E9C86A;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.vacio{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:2.2vh;text-align:center;padding:0 6vw}
+
+/* Papá Noel */
+.santa{position:fixed;right:2.5vw;bottom:3vh;height:62vh;z-index:5;display:none;flex-direction:column;align-items:center}
+.santa img{height:100%;border-radius:14px;border:.7vh solid #E9C86A;box-shadow:0 0 0 .4vh #C8102E,0 0 40px rgba(246,215,127,.55),0 16px 36px rgba(0,0,0,.55);animation:tambaleo 2.2s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes tambaleo{from{transform:rotate(-2.5deg) translateY(0)}to{transform:rotate(2.5deg) translateY(-1vh)}}
+.chispa{position:absolute;width:3vh;height:3vh;animation:chis 2.2s ease-in-out infinite}
+@keyframes chis{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
+
+/* Duende destacado en el desfile (mismo estilo que Papá Noel) */
+.tarj img{transition:transform .7s ease,box-shadow .7s ease,border-color .7s}
+.tarj.brilla{position:relative;z-index:2}
+.tarj.brilla img{transform:scale(1.1);border-color:#F6D77F;box-shadow:0 0 0 .4vh #C8102E,0 0 40px rgba(246,215,127,.7),0 16px 36px rgba(0,0,0,.55)}
+
+/* Grinch (Juan) */
+#grinch{position:fixed;left:0;bottom:3vh;height:42vh;z-index:4;transform:translateX(75vw);transform-origin:50% 100%;display:none}
+#grinch img{height:100%;display:block;transform-origin:50% 100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+#grinch.camina img{animation:paso .32s ease-in-out infinite alternate}
+
+footer{position:fixed;bottom:2.2vh;left:0;right:22vw;z-index:5;display:flex;justify-content:center;align-items:center;gap:2vw}
 .pill{background:#FFF8EC;border-radius:40px;padding:.9vh 1.6vw;display:flex;align-items:center;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .pill img{height:4.6vh;display:block}
 .firma{font-weight:800;letter-spacing:.55em;font-size:2.6vh;color:#F6D77F;text-shadow:0 2px 6px rgba(0,0,0,.5)}
@@ -47,63 +67,79 @@ footer{grid-row:4;display:flex;align-items:center;gap:2vw;margin-left:12vw}
 <div id="g"></div>
 <div id="colgantes"></div>
 <div id="a"></div>
+<h1 id="saludo">Feliz Navidad</h1>
+<div class="desfile"><div class="cinta" id="cinta"></div><div class="vacio" id="vacio">Colocá las fotos <b>&nbsp;elfos1.jpg, elfos2.jpg…&nbsp;</b> en la carpeta <b>&nbsp;navidad</b></div></div>
+<div class="santa" id="santa"><img id="santaImg" alt="Papá Noel"></div>
+<div id="grinch"><img id="grinchImg" alt=""></div>
+<footer>
+  <div class="pill"><img src="logo_lhg.png" alt="Lhg Mining" onerror="this.parentNode.style.display='none'"></div>
+  <div class="firma">MANTENIMIENTO</div>
+</footer>
 <canvas id="snow"></canvas>
-<div class="wrap">
-  <div></div>
-  <h1 id="saludo">Feliz Navidad</h1>
-  <div class="photo">
-    <div class="frame" id="frame"><img id="foto" alt="Elfos de Mantenimiento"></div>
-    <div class="missing" id="missing">Colocá las fotos <b>elfos1.jpg, elfos2.jpg…</b> en la carpeta <b>navidad</b></div>
-  </div>
-  <footer>
-    <div class="pill"><img src="logo_lhg.png" alt="Lhg Mining" onerror="this.parentNode.style.display='none'"></div>
-    <div class="firma">MANTENIMIENTO</div>
-  </footer>
-</div>
 <script src="deco.js"></script>
 <script>
-var SEG_FOTO = 15, SEG_SALUDO = 5;
+// === CONFIGURACIÓN ===
+var SEG_SALUDO = 5;      // cambio de idioma
+var SEG_POR_DUENDE = 4;  // velocidad del desfile (segundos que tarda cada duende en pasar)
+var SEG_PROTA = 6;       // cada cuánto se destaca un duende
+var SEG_PROTA_VISIBLE = 4.5;
+var SEG_GRINCH = 45;     // cada cuánto aparece el Grinch
 var SALUDOS = ["Feliz Navidad","Feliz Natal","Merry Christmas","Vy’apavẽ Navidad"];
+var EXT = ["jpg","jpeg","png","JPG","JPEG","PNG"];
 
-// Guirnalda + árbol
 document.getElementById("g").innerHTML = DECO.guirnalda(1900, 190, {sag:.2});
-document.getElementById("a").innerHTML = DECO.arbol(640, 820);
+document.getElementById("a").innerHTML = DECO.arbol(560, 820);
+var C = [[4,6,6,"esfera","rojo","liso",true],[11,14,4.5,"estrella"],[30,8,5,"esfera","oro","copo",true],[44,5,4,"estrella"],
+         [56,7,5,"esfera","verde","puntos",true],[66,4,4,"estrella"],[84,5,5,"esfera","rojo","rayas",true],[95,9,5.5,"esfera","oro","liso",true]];
+var cont=document.getElementById("colgantes");
+C.forEach(function(c){ cont.appendChild(DECO.colgante(c[0]+"vw", c[1], c[2], c[3]==="estrella"?DECO.estrella():DECO.esfera(c[4],c[5]), c[6], 40)); });
 
-// Colgantes (posición en vw, largo en vh, tamaño en vh)
-var C = [
-  [ 4, 6, 7,"esfera","rojo","liso",true],[10,15,5,"estrella"],[16, 9, 6,"esfera","oro","copo",true],
-  [24,20,5.5,"esfera","verde","puntos",false],[31, 7, 4.5,"estrella"],
-  [67, 8, 4.5,"estrella"],[73,9,6,"esfera","rojo","rayas",true],[80, 6, 7,"esfera","oro","liso",true],
-  [86,14,5,"estrella"],[92, 9, 6.5,"esfera","verde","copo",true],[97,22,5.5,"esfera","rojo","puntos",false]
-];
-var cont = document.getElementById("colgantes");
-C.forEach(function(c){
-  var svg = c[3]==="estrella" ? DECO.estrella() : DECO.esfera(c[4], c[5]);
-  cont.appendChild(DECO.colgante(c[0]+"vw", c[1], c[2], svg, c[6], 40));
+(function(){ var i=0,h=document.getElementById("saludo");
+  setInterval(function(){ h.style.opacity=0; setTimeout(function(){ i=(i+1)%SALUDOS.length; h.textContent=SALUDOS[i]; h.style.opacity=1; },700); }, SEG_SALUDO*1000); })();
+
+// Detecta qué archivos existen
+function existe(src){ return new Promise(function(ok){ var t=new Image(); t.onload=function(){ok(src);}; t.onerror=function(){ok(null);}; t.src=src; }); }
+function buscar(base){ return Promise.all(EXT.map(function(e){ return existe(base+"."+e); })).then(function(r){ return r.filter(Boolean)[0]||null; }); }
+
+var nombres=[]; for(var n=1;n<=30;n++) nombres.push("elfos"+n);
+// Grinch: asoma, camina hasta el árbol, espía y se va
+buscar("grinch").then(function(src){
+  if(!src || !document.getElementById("grinch").animate) return;
+  var g=document.getElementById("grinch"); document.getElementById("grinchImg").src=src; g.style.display="block";
+  var DUR=24000;
+  function X(v,r){ return {transform:"translateX("+v+"vw) rotate("+(r||0)+"deg)"}; }
+  // escondido detrás de Papá Noel -> asoma 2 veces -> camina al árbol -> espía desde el árbol -> se va
+  var K=[X(75),X(63,-22),X(63,-22),X(75),X(62,-26),X(62,-26),X(62),X(12),X(6),X(17,20),X(17,20),X(6),X(-26)];
+  var T=[0,.06,.14,.18,.24,.30,.34,.62,.66,.72,.80,.84,1];
+  K.forEach(function(k,i){ k.offset=T[i]; k.easing="ease-in-out"; });
+  function camina(a,b){ setTimeout(function(){g.classList.add("camina");},a*DUR); setTimeout(function(){g.classList.remove("camina");},b*DUR); }
+  function show(){ g.animate(K,{duration:DUR,fill:"both"}); camina(.34,.66); camina(.84,1); }
+  setTimeout(function(){ show(); setInterval(show, SEG_GRINCH*1000); }, 8000);
 });
 
-// Saludo rotando idiomas
-(function(){ var i=0,h=document.getElementById("saludo");
-  setInterval(function(){ h.style.opacity=0; setTimeout(function(){ i=(i+1)%SALUDOS.length; h.textContent=SALUDOS[i]; h.style.opacity=1; },700); }, SEG_SALUDO*1000);
-})();
-
-// Fotos: detecta elfos.jpg y elfos1..elfos30 (.jpg/.jpeg/.png)
-(function(){
-  var img=document.getElementById("foto"), cand=["elfos.jpg","elfos.png"], ok=[], pend;
-  for(var n=1;n<=30;n++) ["jpg","jpeg","png","JPG","JPEG","PNG"].forEach(function(e){cand.push("elfos"+n+"."+e);});
-  pend=cand.length;
-  cand.forEach(function(src,idx){ var t=new Image();
-    t.onload=function(){ ok[idx]=src; if(--pend===0) start(); };
-    t.onerror=function(){ if(--pend===0) start(); };
-    t.src=src; });
-  function start(){
-    var lista=ok.filter(Boolean), i=0;
-    if(!lista.length){ document.getElementById("frame").style.display="none"; document.getElementById("missing").style.display="block"; return; }
-    img.src=lista[0];
-    if(lista.length>1) setInterval(function(){ img.style.opacity=0;
-      setTimeout(function(){ i=(i+1)%lista.length; img.src=lista[i]; img.style.opacity=1; },1000); }, SEG_FOTO*1000);
-  }
-})();
+Promise.all([buscar("papanoel")].concat(nombres.map(buscar))).then(function(r){
+  var santa=r[0], elfos=r.slice(1).filter(Boolean);
+  // Papá Noel
+  if(santa){ var s=document.getElementById("santa"); s.style.display="flex"; document.getElementById("santaImg").src=santa;
+    var pos=[[-4,8],[92,4],[-6,60],[94,52],[40,-5],[45,96]];
+    pos.forEach(function(p,i){ var d=document.createElement("div"); d.className="chispa"; d.style.left=p[0]+"%"; d.style.top=p[1]+"%"; d.style.animationDelay=(-i*.37)+"s"; d.innerHTML=DECO.estrella(); s.appendChild(d); });
+  } else { document.querySelector(".desfile").style.right="2vw"; document.getElementById("saludo").style.right="0"; document.querySelector("footer").style.right="0"; }
+  // Desfile
+  if(!elfos.length){ document.getElementById("vacio").style.display="flex"; return; }
+  var cinta=document.getElementById("cinta"), lista=elfos.slice();
+  while(lista.length<6) lista=lista.concat(elfos);         // que la cinta llene la pantalla
+  lista.concat(lista).forEach(function(src,i){ var d=document.createElement("div"); d.className="tarj"; d.style.animationDelay=(-(i%5)*.3)+"s"; d.innerHTML='<img src="'+src+'">'; cinta.appendChild(d); });
+  cinta.style.animationDuration=(lista.length*SEG_POR_DUENDE)+"s";
+  // Destacado: cada SEG_PROTA, el duende que está más al centro brilla como Papá Noel
+  var desf=document.querySelector(".desfile");
+  setInterval(function(){
+    var r=desf.getBoundingClientRect(), cx=r.left+r.width/2, mejor=null, dmin=1e9;
+    cinta.querySelectorAll(".tarj").forEach(function(t){ var b=t.getBoundingClientRect(), d=Math.abs(b.left+b.width/2-cx); if(d<dmin){dmin=d;mejor=t;} });
+    if(!mejor) return;
+    mejor.classList.add("brilla");
+    setTimeout(function(){ mejor.classList.remove("brilla"); }, SEG_PROTA_VISIBLE*1000);
+  }, SEG_PROTA*1000);
+});
 
 DECO.nieve(document.getElementById("snow"), "rgba(255,255,255,.8)", 110);
 </script>
