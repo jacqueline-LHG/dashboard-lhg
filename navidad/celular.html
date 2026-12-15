@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz Navidad – Mantenimiento Lhg Mining</title>
+<meta name="description" content="Saludo navideño del equipo de Mantenimiento · Lhg Mining">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎄 Feliz Navidad – Equipo de Mantenimiento">
+<meta property="og:description" content="Duendes, Papá Noel y algún que otro gruñón… ¡Felices fiestas de parte de Mantenimiento · Lhg Mining!">
+<meta property="og:image" content="https://jacqueline-lhg.github.io/dashboard-lhg/navidad/grupal.png">
+<meta property="og:url" content="https://jacqueline-lhg.github.io/dashboard-lhg/navidad/celular.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F4A2C">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#082A19}
+body{font-family:'Montserrat',Arial,sans-serif;color:#FFF8EC;max-width:560px;margin:0 auto;overflow-x:hidden;
+  background:radial-gradient(ellipse at 50% 20%,#1A6A40 0%,#0F4A2C 40%,#082A19 100%)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:20}
+section{position:relative;padding:6vw 0}
+.u{--u:min(1vw,5.6px)}
+/* Encabezado */
+.head{height:calc(var(--u)*78);overflow:hidden}
+.guirnalda{position:absolute;top:-4px;left:-4%;width:108%;height:calc(var(--u)*26);filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+.luz{fill:#FFE9A8;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+.hang{position:absolute;transform-origin:50% 0;animation:swing 5s ease-in-out infinite alternate;display:flex;flex-direction:column;align-items:center;z-index:2}
+@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.hilo{width:1.5px;background:linear-gradient(#E9B949,#8A5A12)}
+.mono-wrap{position:absolute;left:50%;transform:translateX(-50%);width:calc(var(--u)*5)}
+.monito{width:100%;display:block}
+.cuerpo{margin-top:-2px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4))}
+.orn{width:100%;height:100%;display:block}
+.pill{position:absolute;left:50%;top:calc(var(--u)*30);transform:translateX(-50%);background:#FFF8EC;border-radius:40px;padding:calc(var(--u)*2) calc(var(--u)*5);box-shadow:0 5px 14px rgba(0,0,0,.35);z-index:3}
+.pill img{height:calc(var(--u)*8);display:block}
+h1{position:absolute;left:0;right:0;top:calc(var(--u)*48);text-align:center;font-family:'Great Vibes',cursive;font-weight:400;font-size:calc(var(--u)*17);line-height:1.1;color:#F6D77F;
+   text-shadow:0 0 14px rgba(246,215,127,.45),0 3px 6px rgba(0,0,0,.5);transition:opacity .7s;z-index:3}
+.sub{font-weight:800;letter-spacing:.45em;font-size:calc(var(--u)*3.4);color:#F6D77F;text-align:center;padding-left:.45em}
+h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:calc(var(--u)*12);color:#F6D77F;text-align:center;line-height:1.1;margin-bottom:calc(var(--u)*3);text-shadow:0 2px 6px rgba(0,0,0,.4)}
+/* Desfile */
+.desfile{height:calc(var(--u)*80);overflow:hidden;position:relative;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+.cinta{position:absolute;top:calc(var(--u)*5);left:0;display:flex;gap:calc(var(--u)*4);height:calc(var(--u)*68);animation:avanza linear infinite;will-change:transform}
+@keyframes avanza{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tarj{height:100%;flex:0 0 auto;animation:paso 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes paso{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(2deg) translateY(-1.2%)}}
+.tarj img{height:100%;display:block;border-radius:10px;border:3px solid #E9C86A;box-shadow:0 8px 18px rgba(0,0,0,.5);transition:transform .7s,box-shadow .7s,border-color .7s}
+.tarj.brilla{position:relative;z-index:2}
+.tarj.brilla img{transform:scale(1.08);border-color:#F6D77F;box-shadow:0 0 0 3px #C8102E,0 0 28px rgba(246,215,127,.7),0 12px 26px rgba(0,0,0,.55)}
+.vacio{text-align:center;font-size:14px;padding:10vw 6vw;display:none}
+/* Papá Noel + Grinch */
+.escena{position:relative;height:calc(var(--u)*112);overflow:hidden}
+.santa{position:absolute;left:50%;bottom:calc(var(--u)*4);height:calc(var(--u)*96);transform:translateX(-50%);z-index:3;display:none}
+.santa img{height:100%;display:block;border-radius:12px;border:4px solid #E9C86A;box-shadow:0 0 0 3px #C8102E,0 0 30px rgba(246,215,127,.55),0 12px 28px rgba(0,0,0,.55);
+  transform-origin:50% 100%;animation:tambaleo 2.2s ease-in-out infinite alternate}
+@keyframes tambaleo{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg) translateY(-1%)}}
+.chispa{position:absolute;width:calc(var(--u)*6);height:calc(var(--u)*6);animation:chis 2.2s ease-in-out infinite}
+@keyframes chis{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
+#grinch{position:absolute;left:50%;bottom:calc(var(--u)*4);height:calc(var(--u)*66);margin-left:calc(var(--u)*-13);z-index:2;display:none;transform-origin:50% 100%}
+#grinch img{height:100%;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+/* Foto grupal */
+.grupal{display:none;padding:0 4vw}
+.grupal .marco{border-radius:12px;overflow:hidden;border:4px solid #E9C86A;box-shadow:0 0 0 3px #C8102E,0 0 30px rgba(246,215,127,.45),0 12px 26px rgba(0,0,0,.5)}
+.grupal img{width:100%;display:block}
+.toca{text-align:center;font-size:calc(var(--u)*3.2);opacity:.75;margin-top:calc(var(--u)*2)}
+.lightbox{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;overflow:auto}
+.lightbox.on{display:flex}
+.lightbox img{max-width:none;height:100vh;width:auto}
+@media (orientation:portrait){.lightbox img{height:auto;width:240vw}}
+.cerrar{position:fixed;top:12px;right:14px;z-index:31;font-size:28px;color:#fff;background:rgba(0,0,0,.5);border-radius:50%;width:44px;height:44px;line-height:44px;text-align:center}
+/* Mensaje */
+.carta{background:radial-gradient(ellipse at 50% 30%,#FFFDF7 0%,#FBF4E6 60%,#F2E6CF 100%);color:#4A2A2E;margin:0 4vw;border-radius:18px;padding:calc(var(--u)*24) calc(var(--u)*6) calc(var(--u)*8);box-shadow:0 12px 30px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.carta .mono{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:calc(var(--u)*44)}
+.carta .mono .campana{transform-origin:200px 122px;animation:campana 2.8s ease-in-out infinite}
+@keyframes campana{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.carta .acebo{position:absolute;top:6px;width:calc(var(--u)*24)}
+.carta .acebo.i{left:4px;transform:rotate(-12deg)}
+.carta .acebo.d{right:4px;transform:scaleX(-1) rotate(-12deg)}
+.g1{font-family:'Great Vibes',cursive;font-size:calc(var(--u)*15);color:#9B1D3F;text-align:center;line-height:1.1;transition:opacity .8s}
+.div{display:flex;align-items:center;gap:10px;width:70%;margin:calc(var(--u)*3) auto}
+.div i{flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#C9A24A,transparent)}
+.div b{width:8px;height:8px;background:#C9A24A;transform:rotate(45deg)}
+.msg{font-family:'Playfair Display',serif;font-style:italic;font-size:calc(var(--u)*4.3);line-height:1.6;text-align:center}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.4);margin:calc(var(--u)*6) 0 calc(var(--u)*4)}
+.val{background:#FFFDF8;border:1.5px solid #C9A24A;border-radius:10px;padding:calc(var(--u)*2.6) calc(var(--u)*2);font-weight:800;letter-spacing:.06em;font-size:calc(var(--u)*3.1);color:var(--c);text-align:center;animation:brillo 7s infinite}
+.val:last-child{grid-column:1/3}
+@keyframes brillo{0%,86%,100%{transform:scale(1)}92%{transform:scale(1.05);box-shadow:0 0 16px var(--c)}}
+.firma{text-align:center;font-weight:800;letter-spacing:.5em;font-size:calc(var(--u)*4.2);color:#9B1D3F;padding-left:.5em;margin-top:calc(var(--u)*2)}
+.cultura{display:block;height:calc(var(--u)*12);margin:calc(var(--u)*3) auto 0}
+/* Pie */
+.pie{display:flex;align-items:flex-end;justify-content:center;gap:2vw;padding:8vw 4vw 4vw}
+.pie .remolcador{width:58%}
+.pie .arbolg{width:30%}
+.remolcador .barco{animation:bote 3.5s ease-in-out infinite;transform-origin:180px 170px}
+@keyframes bote{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) translateY(3px)}}
+.remolcador .olas{animation:olas 4s linear infinite}
+@keyframes olas{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+.bombitas circle,.arbolg .luces circle{animation:tw 1.8s ease-in-out infinite}
+.arbolg .estrella-top{animation:tw 2.2s ease-in-out infinite}
+.final{text-align:center;font-size:calc(var(--u)*3);opacity:.7;padding:0 0 8vw}
+</style>
+</head>
+<body class="u">
+<canvas id="snow"></canvas>
+
+<section class="head">
+  <div id="g"></div>
+  <div id="colgantes"></div>
+  <div class="pill"><img src="logo_lhg.png" alt="Lhg Mining"></div>
+  <h1 id="saludo">Feliz Navidad</h1>
+</section>
+<div class="sub">MANTENIMIENTO</div>
+
+<section>
+  <h2>Nuestros duendes</h2>
+  <div class="desfile"><div class="cinta" id="cinta"></div></div>
+  <div class="vacio" id="vacio">Pronto llegan los duendes 🎄</div>
+</section>
+
+<section id="secSanta">
+  <h2>Y nuestro Papá Noel</h2>
+  <div class="escena">
+    <div id="grinch"><img id="grinchImg" alt=""></div>
+    <div class="santa" id="santa"><img id="santaImg" alt="Papá Noel"></div>
+  </div>
+</section>
+
+<section class="grupal" id="secGrupal">
+  <h2>¡Todos juntos!</h2>
+  <div class="marco"><img id="grupalImg" alt="Equipo de Mantenimiento"></div>
+  <div class="toca">Tocá la foto para verla en grande 🔍</div>
+</section>
+
+<section>
+  <div class="carta">
+    <svg class="acebo i" viewBox="0 0 240 170"><g id="acebo">
+  <g stroke="#C9A24A" stroke-width="1.6" stroke-linejoin="round">
+    <path transform="translate(110 70) rotate(-150)" d="M0 0 C10 -10 20 -6 25 -15 C31 -6 42 -8 46 -17 C51 -7 62 -7 68 -15 C71 -5 82 -1 92 0 C82 3 71 5 68 15 C62 7 51 7 46 17 C42 8 31 6 25 15 C20 6 10 10 0 0 Z" fill="#1F5C5A"/>
+    <path transform="translate(118 74) rotate(-40)" d="M0 0 C10 -10 20 -6 25 -15 C31 -6 42 -8 46 -17 C51 -7 62 -7 68 -15 C71 -5 82 -1 92 0 C82 3 71 5 68 15 C62 7 51 7 46 17 C42 8 31 6 25 15 C20 6 10 10 0 0 Z" fill="#2A7470"/>
+    <path transform="translate(114 80) rotate(95)" d="M0 0 C10 -10 20 -6 25 -15 C31 -6 42 -8 46 -17 C51 -7 62 -7 68 -15 C71 -5 82 -1 92 0 C82 3 71 5 68 15 C62 7 51 7 46 17 C42 8 31 6 25 15 C20 6 10 10 0 0 Z" fill="#174A48"/>
+  </g>
+  <g stroke="#E9C86A" stroke-width="1.2" fill="none" opacity=".8">
+    <line x1="110" y1="70" x2="30" y2="24"/><line x1="118" y1="74" x2="188" y2="15"/><line x1="114" y1="80" x2="106" y2="171"/>
+  </g>
+  <circle cx="112" cy="84" r="11" fill="#C8102E" stroke="#7A0E1C" stroke-width="2"/><circle cx="128" cy="78" r="10" fill="#D7263D" stroke="#7A0E1C" stroke-width="2"/><circle cx="122" cy="95" r="10" fill="#B50F28" stroke="#7A0E1C" stroke-width="2"/>
+  <circle cx="108" cy="80" r="3" fill="#fff" opacity=".6"/><circle cx="125" cy="74" r="3" fill="#fff" opacity=".6"/>
+</g></svg>
+    <svg class="acebo d" viewBox="0 0 240 170"><use href="#acebo"/></svg>
+    <svg class="mono" viewBox="0 0 400 270">
+  <g stroke="#C9A24A" stroke-width="3" stroke-linejoin="round">
+    <path d="M188 112 C172 160 150 205 118 250 L150 236 L163 262 C186 205 199 155 206 115 Z" fill="#7E1534"/>
+    <path d="M212 112 C228 160 250 205 282 250 L250 236 L237 262 C214 205 201 155 194 115 Z" fill="#7E1534"/>
+    <path d="M200 96 C160 38 70 6 44 54 C22 96 96 132 200 112 Z" fill="#9B1D3F"/>
+    <path d="M200 96 C240 38 330 6 356 54 C378 96 304 132 200 112 Z" fill="#9B1D3F"/>
+  </g>
+  <g fill="none" stroke="#E9C86A" stroke-width="2" opacity=".9">
+    <path d="M196 102 C150 70 100 52 72 62"/><path d="M204 102 C250 70 300 52 328 62"/>
+    <path d="M60 60 C70 95 140 110 190 108" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="3"/>
+    <path d="M340 60 C330 95 260 110 210 108" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="3"/>
+  </g>
+  <rect x="182" y="86" width="36" height="36" rx="9" fill="#6E1130" stroke="#C9A24A" stroke-width="3"/>
+  <circle cx="200" cy="104" r="5" fill="#E9C86A"/>
+  <g class="campana">
+    <line x1="200" y1="122" x2="200" y2="160" stroke="#C9A24A" stroke-width="2.5"/>
+    <path d="M200 158 C186 158 182 172 181 186 C180 196 174 200 172 204 L228 204 C226 200 220 196 219 186 C218 172 214 158 200 158 Z" fill="#E9C86A" stroke="#9A6A16" stroke-width="2"/>
+    <circle cx="200" cy="208" r="5" fill="#9A6A16"/>
+    <path d="M188 170 C186 178 186 186 186 192" stroke="#FFF6D6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+  </g>
+</svg>
+    <div class="g1" id="saludo2">Feliz Navidad</div>
+    <div class="div"><i></i><b></b><i></i></div>
+    <p class="msg">Que la magia de esta Navidad llene sus hogares de paz, amor y alegría.
+      Gracias por compartir este año con nosotros: que el 2027 nos encuentre unidos,
+      con salud, esperanza y muchos sueños por cumplir.</p>
+    <div class="vals">
+      <div class="val" style="--c:#2F62B8;animation-delay:0s">ACTITUD DE DUEÑO</div>
+      <div class="val" style="--c:#D9641E;animation-delay:1s">DISPONIBILIDAD</div>
+      <div class="val" style="--c:#0E8F99;animation-delay:2s">SIMPLICIDAD</div>
+      <div class="val" style="--c:#C8102E;animation-delay:3s">FRANQUEZA</div>
+      <div class="val" style="--c:#2F62B8;animation-delay:4s">HUMILDAD</div>
+      <div class="val" style="--c:#D9A000;animation-delay:5s">DISCIPLINA</div>
+      <div class="val" style="--c:#4F8F2A;animation-delay:6s">DETERMINACIÓN</div>
+    </div>
+    <div class="firma">MANTENIMIENTO</div>
+    <img class="cultura" src="cultura_lhg.png" alt="Cultura Lhg" onerror="this.style.display='none'">
+  </div>
+</section>
+
+<div class="pie"><svg class="remolcador" viewBox="0 0 380 230">
+  <g class="barco">
+    <line x1="205" y1="48" x2="205" y2="8" stroke="#1F5C5A" stroke-width="4"/>
+    <path d="M24 122 Q110 40 205 10 Q280 40 336 122" fill="none" stroke="#5A3A1E" stroke-width="1.2"/>
+    <g class="bombitas"></g>
+    <path d="M22 122 L338 122 L318 170 L58 170 Q30 156 22 122 Z" fill="#9B1D3F" stroke="#C9A24A" stroke-width="3"/>
+    <rect x="30" y="156" width="296" height="8" fill="#6E1130"/>
+    <g fill="#2B2B2B" stroke="#555" stroke-width="2"><circle cx="70" cy="136" r="9"/><circle cx="120" cy="136" r="9"/><circle cx="170" cy="136" r="9"/><circle cx="220" cy="136" r="9"/><circle cx="270" cy="136" r="9"/><circle cx="314" cy="136" r="9"/></g>
+    <rect x="130" y="84" width="140" height="38" rx="3" fill="#FFF3D6" stroke="#1F5C5A" stroke-width="3"/>
+    <g fill="#1F5C5A"><rect x="142" y="94" width="14" height="12" rx="2"/><rect x="164" y="94" width="14" height="12" rx="2"/><rect x="222" y="94" width="14" height="12" rx="2"/><rect x="244" y="94" width="14" height="12" rx="2"/></g>
+    <rect x="168" y="50" width="76" height="34" rx="3" fill="#FFF3D6" stroke="#1F5C5A" stroke-width="3"/>
+    <rect x="160" y="42" width="92" height="10" rx="3" fill="#1F5C5A" stroke="#C9A24A" stroke-width="2"/>
+    <g fill="#9BD3E8" stroke="#1F5C5A" stroke-width="1.5"><rect x="176" y="58" width="16" height="14"/><rect x="198" y="58" width="16" height="14"/><rect x="220" y="58" width="16" height="14"/></g>
+    <circle cx="206" cy="100" r="13" fill="none" stroke="#2E7B44" stroke-width="7"/>
+    <g fill="#C8102E"><circle cx="198" cy="92" r="2.5"/><circle cx="214" cy="94" r="2.5"/><circle cx="200" cy="110" r="2.5"/><circle cx="214" cy="108" r="2.5"/></g>
+    <path d="M206 112 C200 118 196 120 194 124 M206 112 C212 118 216 120 218 124" stroke="#C8102E" stroke-width="3" fill="none"/>
+    <rect x="262" y="40" width="24" height="44" fill="#1F5C5A" stroke="#C9A24A" stroke-width="2"/>
+    <rect x="262" y="54" width="24" height="9" fill="#E8500A"/>
+    <path d="M258 42 C262 18 282 10 300 22 L292 26 C286 20 276 24 290 42 Z" fill="#C8102E"/>
+    <rect x="256" y="38" width="36" height="7" rx="3" fill="#FFFFFF"/><circle cx="300" cy="24" r="6" fill="#FFFFFF"/>
+    <path d="M300 84 L316 122 L284 122 Z" fill="#2E7B44" stroke="#C9A24A" stroke-width="1.5"/>
+    <polygon points="300,72 303,80 311,80 305,85 307,93 300,88 293,93 295,85 289,80 297,80" fill="#E9C86A"/>
+    <circle cx="296" cy="104" r="2.5" fill="#C8102E"/><circle cx="305" cy="112" r="2.5" fill="#E9C86A"/>
+    <text x="236" y="155" font-family="Montserrat,Arial" font-weight="800" font-size="11" fill="#E9C86A" letter-spacing="2">LHG</text>
+  </g>
+  <g class="olas" fill="none" stroke-linecap="round">
+    <path d="M0 178 Q20 170 40 178 T80 178 T120 178 T160 178 T200 178 T240 178 T280 178 T320 178 T360 178 T400 178" stroke="#2A7470" stroke-width="4"/>
+    <path d="M-20 194 Q0 186 20 194 T60 194 T100 194 T140 194 T180 194 T220 194 T260 194 T300 194 T340 194 T380 194" stroke="#7FB8B4" stroke-width="3"/>
+  </g>
+</svg> <svg class="arbolg" viewBox="0 0 420 620">
+  <g stroke="#C9A24A" stroke-width="3" stroke-linejoin="round">
+    <rect x="190" y="520" width="40" height="52" fill="#6B4423"/>
+    <path d="M210 330 L380 530 L40 530 Z" fill="#174A48"/>
+    <path d="M210 250 L355 430 L65 430 Z" fill="#1F5C5A"/>
+    <path d="M210 175 L330 335 L90 335 Z" fill="#256B68"/>
+    <path d="M210 105 L300 245 L120 245 Z" fill="#2B7672"/>
+    <path d="M210 48 L268 160 L152 160 Z" fill="#33847F"/>
+  </g>
+  <g fill="none" stroke="#E9C86A" stroke-width="3">
+    <path d="M168 132 C190 148 232 148 254 128"/><path d="M135 212 C175 236 250 236 286 206"/>
+    <path d="M108 302 C160 330 262 330 312 296"/><path d="M86 398 C150 432 272 432 334 392"/><path d="M62 494 C140 536 282 536 358 488"/>
+  </g>
+  <g class="bolas"></g>
+  <g class="luces"></g>
+  <polygon class="estrella-top" points="210,0 222,30 254,30 228,48 238,80 210,61 182,80 192,48 166,30 198,30" fill="#E9C86A" stroke="#9A6A16" stroke-width="2"/>
+  <g stroke="#C9A24A" stroke-width="2.5">
+    <rect x="70" y="540" width="80" height="66" fill="#9B1D3F"/><rect x="103" y="540" width="14" height="66" fill="#E9C86A" stroke="none"/><rect x="70" y="566" width="80" height="13" fill="#E9C86A" stroke="none"/>
+    <path d="M110 540 C88 512 76 532 110 540 C144 532 132 512 110 540 Z" fill="#E9C86A"/>
+    <rect x="160" y="566" width="60" height="40" fill="#E9C86A"/><rect x="184" y="566" width="12" height="40" fill="#1F5C5A" stroke="none"/>
+    <path d="M190 566 C175 548 166 560 190 566 C214 560 205 548 190 566 Z" fill="#1F5C5A"/>
+    <rect x="232" y="548" width="74" height="58" fill="#1F5C5A"/><rect x="262" y="548" width="13" height="58" fill="#9B1D3F" stroke="none"/><rect x="232" y="570" width="74" height="12" fill="#9B1D3F" stroke="none"/>
+    <path d="M268 548 C250 526 240 542 268 548 C296 542 286 526 268 548 Z" fill="#9B1D3F"/>
+    <rect x="316" y="574" width="50" height="32" fill="#9B1D3F"/><rect x="336" y="574" width="10" height="32" fill="#E9C86A" stroke="none"/>
+  </g>
+</svg></div>
+<div class="final">Lhg Mining · Mantenimiento · Navidad 2026</div>
+
+<div class="lightbox" id="lb"><div class="cerrar">✕</div><img id="lbImg" alt=""></div>
+
+<script src="deco.js"></script>
+<script>
+var SEG_POR_DUENDE = 3, SEG_DESTACA = 5, SEG_GRINCH = 20;
+var SALUDOS = ["Feliz Navidad","Feliz Natal","Merry Christmas","Vy’apavẽ Navidad"];
+var EXT = ["jpg","jpeg","png","JPG","JPEG","PNG"];
+
+document.getElementById("g").innerHTML = DECO.guirnalda(1100, 200, {sag:.2});
+var cont=document.getElementById("colgantes");
+[[6,8,7,"rojo","liso",true],[20,15,5,"estrella"],[78,14,5,"estrella"],[90,7,7,"oro","copo",true]].forEach(function(c){
+  var el=DECO.colgante(c[0]+"%", c[1], c[2], c[3]==="estrella"?DECO.estrella():DECO.esfera(c[3],c[4]), c[5], 18);
+  el.querySelector(".hilo").style.height="calc(var(--u)*"+c[1]+")";
+  el.querySelector(".cuerpo").style.width=el.querySelector(".cuerpo").style.height="calc(var(--u)*"+(c[2]*1.6)+")";
+  cont.appendChild(el); });
+
+// Saludos rotando
+(function(){ var i=0,a=document.getElementById("saludo"),b=document.getElementById("saludo2");
+  setInterval(function(){ a.style.opacity=b.style.opacity=0;
+    setTimeout(function(){ i=(i+1)%SALUDOS.length; a.textContent=b.textContent=SALUDOS[i]; a.style.opacity=b.style.opacity=1; },700); }, 4500); })();
+
+// Remolcador: luces / Árbol: bolas y luces
+(function(){ var g=document.querySelector(".bombitas"); if(!g) return; var cols=["#E02B2B","#F7C948","#2ECC71","#3FA9F5"], h="";
+  function q(p0,p1,p2,t){return (1-t)*(1-t)*p0+2*(1-t)*t*p1+t*t*p2;}
+  for(var i=0;i<=26;i++){ var t=i/26, s=t<.5, u=s?t*2:(t-.5)*2, x=s?q(24,110,205,u):q(205,280,336,u), y=s?q(122,40,10,u):q(10,40,122,u);
+    h+='<circle cx="'+x.toFixed(1)+'" cy="'+(y+3).toFixed(1)+'" r="4.2" fill="'+cols[i%4]+'" style="animation-delay:-'+(i%4*.45)+'s"/>'; }
+  g.innerHTML=h; })();
+(function(){ var B=document.querySelector(".arbolg .bolas"), L=document.querySelector(".arbolg .luces"); if(!B) return;
+  var b="",l="",cols=["#C8102E","#E9C86A","#9B1D3F","#E9C86A","#C8102E","#2E7FD1"],lc=["#FF5A5A","#FFE27A","#7DF0A0","#8FD3FF"];
+  [[48,160,58],[105,245,90],[175,335,120],[250,430,145],[330,530,170]].forEach(function(t,ti){
+    for(var k=0;k<4+ti;k++){ var y=t[0]+(t[1]-t[0])*(0.45+Math.random()*0.5), hh=t[2]*(y-t[0])/(t[1]-t[0])*0.85, x=210+(Math.random()*2-1)*hh;
+      b+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="9" fill="'+cols[(k+ti)%6]+'" stroke="#9A6A16" stroke-width="1.2"/>'; }
+    for(var m=0;m<6+ti*2;m++){ var yy=t[0]+(t[1]-t[0])*(0.3+Math.random()*0.65), h2=t[2]*(yy-t[0])/(t[1]-t[0])*0.9;
+      l+='<circle cx="'+(210+(Math.random()*2-1)*h2).toFixed(0)+'" cy="'+yy.toFixed(0)+'" r="3.4" fill="'+lc[m%4]+'" style="animation-delay:-'+(Math.random()*1.8).toFixed(2)+'s"/>'; } });
+  B.innerHTML=b; L.innerHTML=l; })();
+
+// Fotos
+function existe(src){ return new Promise(function(ok){ var t=new Image(); t.onload=function(){ok(src);}; t.onerror=function(){ok(null);}; t.src=src; }); }
+function buscar(base){ return Promise.all(EXT.map(function(e){ return existe(base+"."+e); })).then(function(r){ return r.filter(Boolean)[0]||null; }); }
+var nombres=[]; for(var n=1;n<=50;n++) nombres.push("elfos"+n);
+Promise.all([buscar("papanoel"),buscar("grupal"),buscar("grinch")].concat(nombres.map(buscar))).then(function(r){
+  var santa=r[0], grupal=r[1], grinch=r[2], elfos=r.slice(3).filter(Boolean);
+  // Desfile
+  if(!elfos.length){ document.getElementById("vacio").style.display="block"; document.querySelector(".desfile").style.display="none"; }
+  else {
+    var cinta=document.getElementById("cinta"), lista=elfos.slice();
+    while(lista.length<4) lista=lista.concat(elfos);
+    lista.concat(lista).forEach(function(src,i){ var d=document.createElement("div"); d.className="tarj"; d.style.animationDelay=(-(i%5)*.3)+"s"; d.innerHTML='<img src="'+src+'" loading="lazy">'; cinta.appendChild(d); });
+    cinta.style.animationDuration=(lista.length*SEG_POR_DUENDE)+"s";
+    var desf=document.querySelector(".desfile");
+    setInterval(function(){ var r=desf.getBoundingClientRect(), cx=r.left+r.width/2, best=null, dm=1e9;
+      cinta.querySelectorAll(".tarj").forEach(function(t){ var b=t.getBoundingClientRect(), d=Math.abs(b.left+b.width/2-cx); if(d<dm){dm=d;best=t;} });
+      if(best){ best.classList.add("brilla"); setTimeout(function(){ best.classList.remove("brilla"); }, 3500); } }, SEG_DESTACA*1000);
+  }
+  // Papá Noel
+  if(santa){ var s=document.getElementById("santa"); s.style.display="block"; document.getElementById("santaImg").src=santa;
+    [[-8,6],[96,2],[-10,58],[98,50],[45,-4]].forEach(function(p,i){ var d=document.createElement("div"); d.className="chispa"; d.style.left=p[0]+"%"; d.style.top=p[1]+"%"; d.style.animationDelay=(-i*.37)+"s"; d.innerHTML=DECO.estrella(); s.appendChild(d); });
+  } else document.getElementById("secSanta").style.display="none";
+  // Grinch: asoma por un costado de Papá Noel, después por el otro
+  if(santa && grinch && document.body.animate){
+    var g=document.getElementById("grinch"); document.getElementById("grinchImg").src=grinch; g.style.display="block";
+    var U=Math.min(innerWidth,560)/100;
+    function X(v,r){ return {transform:"translateX("+(v*U)+"px) rotate("+(r||0)+"deg)"}; }
+    var K=[X(0),X(-22,-20),X(-22,-20),X(0),X(0),X(22,20),X(22,20),X(0)], T=[0,.12,.38,.5,.55,.67,.9,1];
+    K.forEach(function(k,i){ k.offset=T[i]; k.easing="ease-in-out"; });
+    function show(){ g.animate(K,{duration:9000,fill:"both"}); }
+    setTimeout(function(){ show(); setInterval(show, SEG_GRINCH*1000); }, 3000);
+  }
+  // Foto grupal
+  if(grupal){ document.getElementById("secGrupal").style.display="block"; document.getElementById("grupalImg").src=grupal; document.getElementById("lbImg").src=grupal;
+    var lb=document.getElementById("lb");
+    document.querySelector(".grupal .marco").onclick=function(){ lb.classList.add("on"); };
+    lb.onclick=function(){ lb.classList.remove("on"); }; }
+});
+
+DECO.nieve(document.getElementById("snow"), "rgba(255,255,255,.75)", 60);
+</script>
+</body>
+</html>
