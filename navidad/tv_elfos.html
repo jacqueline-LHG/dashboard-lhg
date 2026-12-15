@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="refresh" content="600; url=../dashboard_tv.html">
+<title>Feliz Navidad – Mantenimiento</title>
+<style>
+:root{--bg:#FFF8EC;--fg:#1A1A1A;--acc:#B5121B;--red:#C8102E;--green:#1E7A46;--frame:#F3E6CC}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:'Segoe UI',Arial,sans-serif;overflow:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.wrap{position:relative;height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:2.2vh 3vw;gap:1.6vh;z-index:2}
+header{position:relative;display:flex;align-items:center;justify-content:center;gap:2vw}
+.lhg{position:absolute;left:0;top:50%;transform:translateY(-50%);height:5.5vh}
+header h1{font-family:Georgia,'Times New Roman',serif;font-size:6.2vh;color:var(--acc);letter-spacing:.02em;text-shadow:0 0 18px rgba(232,180,74,.35);transition:opacity .6s}
+.lights{position:absolute;top:0;left:0;right:0;height:3vh;display:flex;justify-content:space-around;z-index:3}
+.lights span{width:1.4vh;height:2.2vh;border-radius:50%;margin-top:.6vh;animation:blink 1.6s infinite}
+.lights span:nth-child(4n+1){background:#E74C3C}.lights span:nth-child(4n+2){background:#F1C40F;animation-delay:.4s}
+.lights span:nth-child(4n+3){background:#2ECC71;animation-delay:.8s}.lights span:nth-child(4n){background:#3498DB;animation-delay:1.2s}
+@keyframes blink{0%,100%{opacity:1;filter:drop-shadow(0 0 6px currentColor)}50%{opacity:.25}}
+.photo{position:relative;min-height:0;display:flex;align-items:center;justify-content:center}
+.frame{position:relative;height:100%;max-width:100%;padding:1.4vh;border-radius:18px;background:var(--frame);
+  border:6px solid transparent;background-clip:padding-box;box-shadow:0 0 0 6px var(--red),0 0 0 12px var(--green),0 12px 40px rgba(0,0,0,.5)}
+.frame img{height:100%;max-width:100%;object-fit:contain;border-radius:10px;display:block;transition:opacity 1s}
+.missing{display:none;padding:6vh 4vw;text-align:center;font-size:2.4vh;opacity:.8}
+footer{text-align:center;font-family:Georgia,serif;font-size:4.2vh;color:var(--acc);letter-spacing:.3em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="lights" id="lights"></div>
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <header><img class="lhg" src="logo_lhg.png" alt="Lhg Mining" onerror="this.style.display='none'"><h1 id="saludo">Feliz Navidad</h1></header>
+  <div class="photo">
+    <div class="frame" id="frame"><img id="foto" alt="Elfos de Mantenimiento"></div>
+    <div class="missing" id="missing">Colocá las fotos <b>elfos1.jpg, elfos2.jpg…</b> en la carpeta <b>navidad/</b> del repo</div>
+  </div>
+  <footer>Mantenimiento</footer>
+</div>
+<script>
+// === CONFIGURACIÓN ===
+// Lista de fotos (en la misma carpeta). Si hay más de una, rotan.
+var FOTOS = ["elfos.jpg","elfos.png"];
+var SEG_FOTO = 15;     // segundos por foto
+var SEG_SALUDO = 5;    // segundos por idioma
+var SALUDOS = ["Feliz Navidad","Feliz Natal","Merry Christmas","Vy’apavẽ Navidad"];
+
+
+// Luces
+(function(){ var c=document.getElementById("lights"); for(var i=0;i<28;i++) c.appendChild(document.createElement("span")); })();
+
+// Saludo rotando idiomas
+(function(){
+  var i=0, h=document.getElementById("saludo");
+  setInterval(function(){
+    h.style.opacity=0;
+    setTimeout(function(){ i=(i+1)%SALUDOS.length; h.textContent=SALUDOS[i]; h.style.opacity=1; },600);
+  }, SEG_SALUDO*1000);
+})();
+
+// Fotos: detecta solas elfos.jpg y elfos1.jpg ... elfos30.jpg (las que existan)
+(function(){
+  var img=document.getElementById("foto"), cand=FOTOS.slice(), ok=[], pend;
+  for(var n=1;n<=30;n++) ["jpg","jpeg","png","JPG","JPEG","PNG"].forEach(function(e){cand.push("elfos"+n+"."+e);});
+  pend=cand.length;
+  cand.forEach(function(src,idx){
+    var t=new Image();
+    t.onload=function(){ ok[idx]=src; if(--pend===0) start(); };
+    t.onerror=function(){ if(--pend===0) start(); };
+    t.src=src;
+  });
+  function start(){
+    var lista=ok.filter(Boolean), i=0;
+    if(!lista.length){ document.getElementById("frame").style.display="none"; document.getElementById("missing").style.display="block"; return; }
+    img.src=lista[0];
+    if(lista.length>1) setInterval(function(){
+      img.style.opacity=0;
+      setTimeout(function(){ i=(i+1)%lista.length; img.src=lista[i]; img.style.opacity=1; },1000);
+    }, SEG_FOTO*1000);
+  }
+})();
+
+// Nieve
+(function(){
+  var cv=document.getElementById("snow"), cx=cv.getContext("2d"), f=[];
+  function rs(){ cv.width=innerWidth; cv.height=innerHeight; }
+  addEventListener("resize",rs); rs();
+  for(var i=0;i<140;i++) f.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*3,v:.4+Math.random()*1.2,d:Math.random()*6});
+  (function loop(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    cx.fillStyle="rgba(140,165,200,.75)";
+    for(var i=0;i<f.length;i++){ var p=f[i]; p.y+=p.v; p.d+=.01; p.x+=Math.sin(p.d)*.5;
+      if(p.y>cv.height){p.y=-5;p.x=Math.random()*cv.width;}
+      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fill(); }
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="refresh" content="600; url=../dashboard_disp.html">
+<title>Feliz Navidad – Mantenimiento</title>
+<style>
+:root{--bg:#FFF8EC;--fg:#1A1A1A;--acc:#B5121B;--card:rgba(0,0,0,.04);--line:rgba(181,18,27,.3)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:'Segoe UI',Arial,sans-serif;overflow:hidden}
+body{background-image:radial-gradient(ellipse at 50% 40%,rgba(232,180,74,.12),transparent 60%)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.lights{position:absolute;top:0;left:0;right:0;height:3vh;display:flex;justify-content:space-around;z-index:3}
+.lights span{width:1.4vh;height:2.2vh;border-radius:50%;margin-top:.6vh;animation:blink 1.6s infinite}
+.lights span:nth-child(4n+1){background:#E74C3C}.lights span:nth-child(4n+2){background:#F1C40F;animation-delay:.4s}
+.lights span:nth-child(4n+3){background:#2ECC71;animation-delay:.8s}.lights span:nth-child(4n){background:#3498DB;animation-delay:1.2s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.wrap{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1fr 2.1fr 1fr;align-items:center;padding:5vh 3vw 3vh;gap:2vw}
+.col{display:flex;flex-direction:column;gap:2.6vh}
+.val{background:var(--card);border-left:.7vh solid var(--c);border-radius:10px;padding:2.2vh 1.4vw;
+  font-weight:800;letter-spacing:.14em;font-size:2.6vh;color:var(--c);text-align:center;
+  box-shadow:0 0 0 1px var(--line);animation:glow 7s infinite}
+.col.der .val{border-left:none;border-right:.7vh solid var(--c)}
+@keyframes glow{0%,85%,100%{transform:scale(1);box-shadow:0 0 0 1px var(--line)}90%{transform:scale(1.05);box-shadow:0 0 22px var(--c)}}
+.centro{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.6vh}
+.lhgtop{height:11vh;max-width:30vw;object-fit:contain;margin-bottom:1vh}
+.cultura{height:7vh;margin-top:1vh;opacity:.9}
+.tree{font-size:4vh;line-height:1}
+.g{font-family:Georgia,'Times New Roman',serif;color:var(--acc);line-height:1.15;opacity:0;animation:in 1s forwards}
+.g1{font-size:7.5vh;animation-delay:.2s}.g2{font-size:5vh;animation-delay:.9s}
+.g3{font-size:5vh;animation-delay:1.6s}.g4{font-size:5vh;animation-delay:2.3s}
+.msg{max-width:52vw;font-size:2.6vh;line-height:1.5;color:#333;font-style:italic;opacity:0;animation:in 1s 3s forwards}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sep{width:40%;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);margin:1vh 0}
+.firma{color:var(--acc);font-family:Georgia,serif;font-size:4.4vh;letter-spacing:.3em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="lights" id="lights"></div>
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <div class="col izq">
+    <div class="val" style="--c:#4A7BD0;animation-delay:0s">ACTITUD DE DUEÑO</div>
+    <div class="val" style="--c:#ED7D31;animation-delay:1s">DISPONIBILIDAD</div>
+    <div class="val" style="--c:#12AEBA;animation-delay:2s">SIMPLICIDAD</div>
+    <div class="val" style="--c:#E0262C;animation-delay:3s">FRANQUEZA</div>
+  </div>
+  <div class="centro">
+    <img class="lhgtop" src="logo_lhg.png" alt="Lhg Mining" onerror="this.style.display='none'">
+    <div class="tree">🎄</div>
+    <div class="g g1">Feliz Navidad</div>
+    <div class="g g2">Feliz Natal</div>
+    <div class="g g3">Merry Christmas</div>
+    <div class="g g4">Vy’apavẽ Navidad</div>
+    <div class="sep"></div>
+    <p class="msg">Que la magia de esta Navidad llene sus hogares de paz, amor y alegría.
+    Gracias por compartir este año con nosotros: que el 2027 nos encuentre unidos,
+    con salud, esperanza y muchos sueños por cumplir. ✨</p>
+    <div class="firma">Mantenimiento</div>
+    <img class="cultura" src="cultura_lhg.png" alt="Cultura Lhg" onerror="this.style.display='none'">
+  </div>
+  <div class="col der">
+    <div class="val" style="--c:#4A7BD0;animation-delay:4s">HUMILDAD</div>
+    <div class="val" style="--c:#F5A30A;animation-delay:5s">DISCIPLINA</div>
+    <div class="val" style="--c:#7DB548;animation-delay:6s">DETERMINACIÓN</div>
+  </div>
+</div>
+<script>
+(function(){ var c=document.getElementById("lights"); for(var i=0;i<28;i++) c.appendChild(document.createElement("span")); })();
+(function(){
+  var cv=document.getElementById("snow"), cx=cv.getContext("2d"), f=[];
+  function rs(){ cv.width=innerWidth; cv.height=innerHeight; }
+  addEventListener("resize",rs); rs();
+  for(var i=0;i<140;i++) f.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*3,v:.4+Math.random()*1.2,d:Math.random()*6});
+  (function loop(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    cx.fillStyle="rgba(140,165,200,.75)";
+    for(var i=0;i<f.length;i++){ var p=f[i]; p.y+=p.v; p.d+=.01; p.x+=Math.sin(p.d)*.5;
+      if(p.y>cv.height){p.y=-5;p.x=Math.random()*cv.width;}
+      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fill(); }
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
