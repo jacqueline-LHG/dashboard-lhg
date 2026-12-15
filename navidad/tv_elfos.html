@@ -56,6 +56,18 @@ h1{position:fixed;top:13vh;left:0;right:22vw;text-align:center;z-index:5;font-fa
 #grinch img{height:100%;display:block;transform-origin:50% 100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
 #grinch.camina img{animation:paso .32s ease-in-out infinite alternate}
 
+/* Foto grupal al final de cada vuelta */
+.desfile,.santa,#grinch{transition:opacity 1s}
+.oculto{opacity:0 !important}
+h1,footer{transition:right 1s,opacity .7s}
+body.foto h1,body.foto footer{right:0 !important}
+#grupal{position:fixed;left:50%;top:25vh;height:64vh;z-index:5;transform:translateX(-50%) scale(.92);opacity:0;transition:opacity 1.2s,transform 1.2s;pointer-events:none}
+#grupal.on{opacity:1;transform:translateX(-50%) scale(1)}
+#grupal .marco{height:100%;border-radius:14px;overflow:hidden;border:.7vh solid #E9C86A;box-shadow:0 0 0 .4vh #C8102E,0 0 50px rgba(246,215,127,.55),0 18px 40px rgba(0,0,0,.55)}
+#grupal img{height:100%;display:block}
+#grupal.on img{animation:zoomlento 15s ease-out forwards}
+@keyframes zoomlento{from{transform:scale(1)}to{transform:scale(1.06)}}
+
 footer{position:fixed;bottom:2.2vh;left:0;right:22vw;z-index:5;display:flex;justify-content:center;align-items:center;gap:2vw}
 .pill{background:#FFF8EC;border-radius:40px;padding:.9vh 1.6vw;display:flex;align-items:center;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .pill img{height:4.6vh;display:block}
@@ -70,6 +82,7 @@ footer{position:fixed;bottom:2.2vh;left:0;right:22vw;z-index:5;display:flex;just
 <h1 id="saludo">Feliz Navidad</h1>
 <div class="desfile"><div class="cinta" id="cinta"></div><div class="vacio" id="vacio">Colocá las fotos <b>&nbsp;elfos1.jpg, elfos2.jpg…&nbsp;</b> en la carpeta <b>&nbsp;navidad</b></div></div>
 <div class="santa" id="santa"><img id="santaImg" alt="Papá Noel"></div>
+<div id="grupal"><div class="marco"><img id="grupalImg" alt="Equipo de Mantenimiento"></div></div>
 <div id="grinch"><img id="grinchImg" alt=""></div>
 <footer>
   <div class="pill"><img src="logo_lhg.png" alt="Lhg Mining" onerror="this.parentNode.style.display='none'"></div>
@@ -83,7 +96,8 @@ var SEG_SALUDO = 5;      // cambio de idioma
 var SEG_POR_DUENDE = 4;  // velocidad del desfile (segundos que tarda cada duende en pasar)
 var SEG_PROTA = 6;       // cada cuánto se destaca un duende
 var SEG_PROTA_VISIBLE = 4.5;
-var SEG_GRINCH = 45;     // cada cuánto aparece el Grinch
+var SEG_GRINCH = 45;
+var SEG_GRUPAL = 15;     // duración de la foto grupal al final de cada vuelta     // cada cuánto aparece el Grinch
 var SALUDOS = ["Feliz Navidad","Feliz Natal","Merry Christmas","Vy’apavẽ Navidad"];
 var EXT = ["jpg","jpeg","png","JPG","JPEG","PNG"];
 
@@ -101,7 +115,7 @@ C.forEach(function(c){ cont.appendChild(DECO.colgante(c[0]+"vw", c[1], c[2], c[3
 function existe(src){ return new Promise(function(ok){ var t=new Image(); t.onload=function(){ok(src);}; t.onerror=function(){ok(null);}; t.src=src; }); }
 function buscar(base){ return Promise.all(EXT.map(function(e){ return existe(base+"."+e); })).then(function(r){ return r.filter(Boolean)[0]||null; }); }
 
-var nombres=[]; for(var n=1;n<=30;n++) nombres.push("elfos"+n);
+var nombres=[]; for(var n=1;n<=50;n++) nombres.push("elfos"+n);
 // Grinch: asoma, camina hasta el árbol, espía y se va
 buscar("grinch").then(function(src){
   if(!src || !document.getElementById("grinch").animate) return;
@@ -117,8 +131,8 @@ buscar("grinch").then(function(src){
   setTimeout(function(){ show(); setInterval(show, SEG_GRINCH*1000); }, 8000);
 });
 
-Promise.all([buscar("papanoel")].concat(nombres.map(buscar))).then(function(r){
-  var santa=r[0], elfos=r.slice(1).filter(Boolean);
+Promise.all([buscar("papanoel"),buscar("grupal")].concat(nombres.map(buscar))).then(function(r){
+  var santa=r[0], grupal=r[1], elfos=r.slice(2).filter(Boolean);
   // Papá Noel
   if(santa){ var s=document.getElementById("santa"); s.style.display="flex"; document.getElementById("santaImg").src=santa;
     var pos=[[-4,8],[92,4],[-6,60],[94,52],[40,-5],[45,96]];
@@ -130,6 +144,21 @@ Promise.all([buscar("papanoel")].concat(nombres.map(buscar))).then(function(r){
   while(lista.length<6) lista=lista.concat(elfos);         // que la cinta llene la pantalla
   lista.concat(lista).forEach(function(src,i){ var d=document.createElement("div"); d.className="tarj"; d.style.animationDelay=(-(i%5)*.3)+"s"; d.innerHTML='<img src="'+src+'">'; cinta.appendChild(d); });
   cinta.style.animationDuration=(lista.length*SEG_POR_DUENDE)+"s";
+  // Al completar cada vuelta: foto grupal
+  if(grupal){
+    document.getElementById("grupalImg").src=grupal;
+    var gr=document.getElementById("grupal"), des=document.querySelector(".desfile"), san=document.getElementById("santa"), grin=document.getElementById("grinch");
+    cinta.addEventListener("animationiteration", function(e){
+      if(e.target!==cinta) return;
+      cinta.style.animationPlayState="paused";
+      [des,san,grin].forEach(function(el){ el.classList.add("oculto"); });
+      gr.classList.add("on"); document.body.classList.add("foto");
+      setTimeout(function(){
+        gr.classList.remove("on"); document.body.classList.remove("foto");
+        setTimeout(function(){ [des,san,grin].forEach(function(el){ el.classList.remove("oculto"); }); cinta.style.animationPlayState="running"; }, 900);
+      }, SEG_GRUPAL*1000);
+    });
+  }
   // Destacado: cada SEG_PROTA, el duende que está más al centro brilla como Papá Noel
   var desf=document.querySelector(".desfile");
   setInterval(function(){
