@@ -4,97 +4,108 @@
 <meta charset="UTF-8">
 <meta http-equiv="refresh" content="600; url=../dashboard_tv.html">
 <title>Feliz Navidad – Mantenimiento</title>
+<link rel="stylesheet" href="fonts.css">
 <style>
-:root{--bg:#FFF8EC;--fg:#1A1A1A;--acc:#B5121B;--red:#C8102E;--green:#1E7A46;--frame:#F3E6CC}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--fg);font-family:'Segoe UI',Arial,sans-serif;overflow:hidden}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
-.wrap{position:relative;height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:2.2vh 3vw;gap:1.6vh;z-index:2}
-header{position:relative;display:flex;align-items:center;justify-content:center;gap:2vw}
-.lhg{position:absolute;left:0;top:50%;transform:translateY(-50%);height:5.5vh}
-header h1{font-family:Georgia,'Times New Roman',serif;font-size:6.2vh;color:var(--acc);letter-spacing:.02em;text-shadow:0 0 18px rgba(232,180,74,.35);transition:opacity .6s}
-.lights{position:absolute;top:0;left:0;right:0;height:3vh;display:flex;justify-content:space-around;z-index:3}
-.lights span{width:1.4vh;height:2.2vh;border-radius:50%;margin-top:.6vh;animation:blink 1.6s infinite}
-.lights span:nth-child(4n+1){background:#E74C3C}.lights span:nth-child(4n+2){background:#F1C40F;animation-delay:.4s}
-.lights span:nth-child(4n+3){background:#2ECC71;animation-delay:.8s}.lights span:nth-child(4n){background:#3498DB;animation-delay:1.2s}
-@keyframes blink{0%,100%{opacity:1;filter:drop-shadow(0 0 6px currentColor)}50%{opacity:.25}}
-.photo{position:relative;min-height:0;display:flex;align-items:center;justify-content:center}
-.frame{position:relative;height:100%;max-width:100%;padding:1.4vh;border-radius:18px;background:var(--frame);
-  border:6px solid transparent;background-clip:padding-box;box-shadow:0 0 0 6px var(--red),0 0 0 12px var(--green),0 12px 40px rgba(0,0,0,.5)}
-.frame img{height:100%;max-width:100%;object-fit:contain;border-radius:10px;display:block;transition:opacity 1s}
-.missing{display:none;padding:6vh 4vw;text-align:center;font-size:2.4vh;opacity:.8}
-footer{text-align:center;font-family:Georgia,serif;font-size:4.2vh;color:var(--acc);letter-spacing:.3em;text-transform:uppercase}
+html,body{height:100%;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;color:#FFF8EC}
+body{background:radial-gradient(ellipse at 60% 35%,#1A6A40 0%,#0F4A2C 45%,#082A19 100%)}
+/* rayos de luz diagonales */
+.rayos{position:fixed;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(118deg,transparent 0 46px,rgba(255,240,190,.045) 46px 48px,transparent 48px 120px);
+  -webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 75%);mask-image:linear-gradient(100deg,transparent 35%,#000 75%)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:6}
+.guirnalda{position:fixed;top:-2vh;left:-2vw;width:104vw;height:17vh;z-index:3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.luz{fill:#FFE9A8;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+#colgantes{position:fixed;inset:0;z-index:4;pointer-events:none}
+.hang{position:absolute;transform-origin:50% 0;animation:swing 5s ease-in-out infinite alternate;display:flex;flex-direction:column;align-items:center}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.hilo{width:2px;background:linear-gradient(#E9B949,#8A5A12)}
+.mono-wrap{position:absolute;left:50%;transform:translateX(-50%);width:3.2vh}
+.monito{width:100%;display:block}
+.cuerpo{margin-top:-.4vh;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.orn{width:100%;height:100%;display:block}
+.arbol{position:fixed;left:-1vw;bottom:-2vh;height:82vh;z-index:2;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+
+.wrap{position:relative;z-index:5;height:100%;display:grid;grid-template-rows:17vh auto 1fr auto;justify-items:center;padding:0 0 2.2vh 0}
+h1{grid-row:2;font-family:'Great Vibes',cursive;font-weight:400;font-size:9vh;line-height:1.05;color:#F6D77F;
+   text-shadow:0 0 18px rgba(246,215,127,.45),0 3px 6px rgba(0,0,0,.5);transition:opacity .7s;margin-top:-1vh}
+.photo{grid-row:3;min-height:0;display:flex;align-items:center;justify-content:center;width:100%;padding:1vh 0}
+.frame{height:100%;padding:1.1vh;border-radius:14px;margin-left:12vw;
+  background:linear-gradient(135deg,#FFF1B8,#C9962F 30%,#FFE7A3 50%,#A8761E 70%,#F3D27A);
+  box-shadow:0 0 0 2px rgba(255,241,184,.5),0 18px 40px rgba(0,0,0,.55),0 0 40px rgba(246,215,127,.25)}
+.frame img{height:100%;max-width:62vw;object-fit:contain;display:block;border-radius:8px;transition:opacity 1s;background:#0B2E1C}
+.missing{display:none;margin-left:12vw;padding:6vh 4vw;border:2px dashed #E9B949;border-radius:14px;font-size:2.2vh;text-align:center}
+footer{grid-row:4;display:flex;align-items:center;gap:2vw;margin-left:12vw}
+.pill{background:#FFF8EC;border-radius:40px;padding:.9vh 1.6vw;display:flex;align-items:center;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.pill img{height:4.6vh;display:block}
+.firma{font-weight:800;letter-spacing:.55em;font-size:2.6vh;color:#F6D77F;text-shadow:0 2px 6px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
-<div class="lights" id="lights"></div>
+<div class="rayos"></div>
+<div id="g"></div>
+<div id="colgantes"></div>
+<div id="a"></div>
 <canvas id="snow"></canvas>
 <div class="wrap">
-  <header><img class="lhg" src="logo_lhg.png" alt="Lhg Mining" onerror="this.style.display='none'"><h1 id="saludo">Feliz Navidad</h1></header>
+  <div></div>
+  <h1 id="saludo">Feliz Navidad</h1>
   <div class="photo">
     <div class="frame" id="frame"><img id="foto" alt="Elfos de Mantenimiento"></div>
-    <div class="missing" id="missing">Colocá las fotos <b>elfos1.jpg, elfos2.jpg…</b> en la carpeta <b>navidad/</b> del repo</div>
+    <div class="missing" id="missing">Colocá las fotos <b>elfos1.jpg, elfos2.jpg…</b> en la carpeta <b>navidad</b></div>
   </div>
-  <footer>Mantenimiento</footer>
+  <footer>
+    <div class="pill"><img src="logo_lhg.png" alt="Lhg Mining" onerror="this.parentNode.style.display='none'"></div>
+    <div class="firma">MANTENIMIENTO</div>
+  </footer>
 </div>
+<script src="deco.js"></script>
 <script>
-// === CONFIGURACIÓN ===
-// Lista de fotos (en la misma carpeta). Si hay más de una, rotan.
-var FOTOS = ["elfos.jpg","elfos.png"];
-var SEG_FOTO = 15;     // segundos por foto
-var SEG_SALUDO = 5;    // segundos por idioma
+var SEG_FOTO = 15, SEG_SALUDO = 5;
 var SALUDOS = ["Feliz Navidad","Feliz Natal","Merry Christmas","Vy’apavẽ Navidad"];
 
+// Guirnalda + árbol
+document.getElementById("g").innerHTML = DECO.guirnalda(1900, 190, {sag:.2});
+document.getElementById("a").innerHTML = DECO.arbol(640, 820);
 
-// Luces
-(function(){ var c=document.getElementById("lights"); for(var i=0;i<28;i++) c.appendChild(document.createElement("span")); })();
+// Colgantes (posición en vw, largo en vh, tamaño en vh)
+var C = [
+  [ 4, 6, 7,"esfera","rojo","liso",true],[10,15,5,"estrella"],[16, 9, 6,"esfera","oro","copo",true],
+  [24,20,5.5,"esfera","verde","puntos",false],[31, 7, 4.5,"estrella"],
+  [67, 8, 4.5,"estrella"],[73,9,6,"esfera","rojo","rayas",true],[80, 6, 7,"esfera","oro","liso",true],
+  [86,14,5,"estrella"],[92, 9, 6.5,"esfera","verde","copo",true],[97,22,5.5,"esfera","rojo","puntos",false]
+];
+var cont = document.getElementById("colgantes");
+C.forEach(function(c){
+  var svg = c[3]==="estrella" ? DECO.estrella() : DECO.esfera(c[4], c[5]);
+  cont.appendChild(DECO.colgante(c[0]+"vw", c[1], c[2], svg, c[6], 40));
+});
 
 // Saludo rotando idiomas
-(function(){
-  var i=0, h=document.getElementById("saludo");
-  setInterval(function(){
-    h.style.opacity=0;
-    setTimeout(function(){ i=(i+1)%SALUDOS.length; h.textContent=SALUDOS[i]; h.style.opacity=1; },600);
-  }, SEG_SALUDO*1000);
+(function(){ var i=0,h=document.getElementById("saludo");
+  setInterval(function(){ h.style.opacity=0; setTimeout(function(){ i=(i+1)%SALUDOS.length; h.textContent=SALUDOS[i]; h.style.opacity=1; },700); }, SEG_SALUDO*1000);
 })();
 
-// Fotos: detecta solas elfos.jpg y elfos1.jpg ... elfos30.jpg (las que existan)
+// Fotos: detecta elfos.jpg y elfos1..elfos30 (.jpg/.jpeg/.png)
 (function(){
-  var img=document.getElementById("foto"), cand=FOTOS.slice(), ok=[], pend;
+  var img=document.getElementById("foto"), cand=["elfos.jpg","elfos.png"], ok=[], pend;
   for(var n=1;n<=30;n++) ["jpg","jpeg","png","JPG","JPEG","PNG"].forEach(function(e){cand.push("elfos"+n+"."+e);});
   pend=cand.length;
-  cand.forEach(function(src,idx){
-    var t=new Image();
+  cand.forEach(function(src,idx){ var t=new Image();
     t.onload=function(){ ok[idx]=src; if(--pend===0) start(); };
     t.onerror=function(){ if(--pend===0) start(); };
-    t.src=src;
-  });
+    t.src=src; });
   function start(){
     var lista=ok.filter(Boolean), i=0;
     if(!lista.length){ document.getElementById("frame").style.display="none"; document.getElementById("missing").style.display="block"; return; }
     img.src=lista[0];
-    if(lista.length>1) setInterval(function(){
-      img.style.opacity=0;
-      setTimeout(function(){ i=(i+1)%lista.length; img.src=lista[i]; img.style.opacity=1; },1000);
-    }, SEG_FOTO*1000);
+    if(lista.length>1) setInterval(function(){ img.style.opacity=0;
+      setTimeout(function(){ i=(i+1)%lista.length; img.src=lista[i]; img.style.opacity=1; },1000); }, SEG_FOTO*1000);
   }
 })();
 
-// Nieve
-(function(){
-  var cv=document.getElementById("snow"), cx=cv.getContext("2d"), f=[];
-  function rs(){ cv.width=innerWidth; cv.height=innerHeight; }
-  addEventListener("resize",rs); rs();
-  for(var i=0;i<140;i++) f.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*3,v:.4+Math.random()*1.2,d:Math.random()*6});
-  (function loop(){
-    cx.clearRect(0,0,cv.width,cv.height);
-    cx.fillStyle="rgba(140,165,200,.75)";
-    for(var i=0;i<f.length;i++){ var p=f[i]; p.y+=p.v; p.d+=.01; p.x+=Math.sin(p.d)*.5;
-      if(p.y>cv.height){p.y=-5;p.x=Math.random()*cv.width;}
-      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fill(); }
-    requestAnimationFrame(loop);
-  })();
-})();
+DECO.nieve(document.getElementById("snow"), "rgba(255,255,255,.8)", 110);
 </script>
 </body>
 </html>

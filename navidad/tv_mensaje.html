@@ -4,82 +4,326 @@
 <meta charset="UTF-8">
 <meta http-equiv="refresh" content="600; url=../dashboard_disp.html">
 <title>Feliz Navidad – Mantenimiento</title>
+<link rel="stylesheet" href="fonts.css">
 <style>
-:root{--bg:#FFF8EC;--fg:#1A1A1A;--acc:#B5121B;--card:rgba(0,0,0,.04);--line:rgba(181,18,27,.3)}
+:root{--bordo:#9B1D3F;--bordo2:#6E1130;--teal:#1F5C5A;--oro:#C9A24A;--oro2:#E9C86A;--crema:#FBF4E6;--txt:#4A2A2E}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--fg);font-family:'Segoe UI',Arial,sans-serif;overflow:hidden}
-body{background-image:radial-gradient(ellipse at 50% 40%,rgba(232,180,74,.12),transparent 60%)}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
-.lights{position:absolute;top:0;left:0;right:0;height:3vh;display:flex;justify-content:space-around;z-index:3}
-.lights span{width:1.4vh;height:2.2vh;border-radius:50%;margin-top:.6vh;animation:blink 1.6s infinite}
-.lights span:nth-child(4n+1){background:#E74C3C}.lights span:nth-child(4n+2){background:#F1C40F;animation-delay:.4s}
-.lights span:nth-child(4n+3){background:#2ECC71;animation-delay:.8s}.lights span:nth-child(4n){background:#3498DB;animation-delay:1.2s}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-.wrap{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1fr 2.1fr 1fr;align-items:center;padding:5vh 3vw 3vh;gap:2vw}
-.col{display:flex;flex-direction:column;gap:2.6vh}
-.val{background:var(--card);border-left:.7vh solid var(--c);border-radius:10px;padding:2.2vh 1.4vw;
-  font-weight:800;letter-spacing:.14em;font-size:2.6vh;color:var(--c);text-align:center;
-  box-shadow:0 0 0 1px var(--line);animation:glow 7s infinite}
-.col.der .val{border-left:none;border-right:.7vh solid var(--c)}
-@keyframes glow{0%,85%,100%{transform:scale(1);box-shadow:0 0 0 1px var(--line)}90%{transform:scale(1.05);box-shadow:0 0 22px var(--c)}}
-.centro{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.6vh}
-.lhgtop{height:11vh;max-width:30vw;object-fit:contain;margin-bottom:1vh}
-.cultura{height:7vh;margin-top:1vh;opacity:.9}
-.tree{font-size:4vh;line-height:1}
-.g{font-family:Georgia,'Times New Roman',serif;color:var(--acc);line-height:1.15;opacity:0;animation:in 1s forwards}
-.g1{font-size:7.5vh;animation-delay:.2s}.g2{font-size:5vh;animation-delay:.9s}
-.g3{font-size:5vh;animation-delay:1.6s}.g4{font-size:5vh;animation-delay:2.3s}
-.msg{max-width:52vw;font-size:2.6vh;line-height:1.5;color:#333;font-style:italic;opacity:0;animation:in 1s 3s forwards}
-@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.sep{width:40%;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);margin:1vh 0}
-.firma{color:var(--acc);font-family:Georgia,serif;font-size:4.4vh;letter-spacing:.3em;text-transform:uppercase}
+html,body{height:100%;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;color:var(--txt)}
+body{background:radial-gradient(ellipse at 50% 45%,#FFFDF7 0%,#FBF4E6 55%,#F2E6CF 100%)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+#colgantes{position:fixed;inset:0;z-index:3;pointer-events:none}
+.hang{position:absolute;transform-origin:50% 0;animation:swing 5s ease-in-out infinite alternate;display:flex;flex-direction:column;align-items:center}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.hilo{width:2px;background:linear-gradient(#C9A24A,#8A5A12)}
+.mono-wrap{position:absolute;left:50%;transform:translateX(-50%);width:3vh}
+.monito{width:100%;display:block}
+.cuerpo{margin-top:-.4vh;filter:drop-shadow(0 6px 8px rgba(90,40,20,.25))}
+.orn{width:100%;height:100%;display:block}
+
+.deco{position:fixed;z-index:2;pointer-events:none}
+.mono{top:-1vh;left:50%;transform:translateX(-50%);width:21vw;filter:drop-shadow(0 6px 8px rgba(110,17,48,.25))}
+.mono .campana{transform-origin:200px 122px;animation:campana 2.8s ease-in-out infinite}
+@keyframes campana{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.acebo-i{top:1vh;left:1vw;width:15vw;transform:rotate(-12deg)}
+.acebo-d{top:1vh;right:1vw;width:15vw;transform:scaleX(-1) rotate(-12deg)}
+.arbolg{bottom:3.4vh;right:2vw;height:70vh}
+.arbolg .estrella-top{animation:tw 2.2s ease-in-out infinite;filter:drop-shadow(0 0 8px #E9C86A)}
+.arbolg .luces circle{animation:tw 1.8s ease-in-out infinite}
+.borde{bottom:1.6vh;left:5vw;width:90vw}
+.renos{bottom:4vh;left:1.5vw;width:32vw}
+.renos .reno{animation:trote .9s ease-in-out infinite alternate}
+.renos g g.reno{transform-box:fill-box}
+@keyframes trote{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.renos .nariz{animation:tw 1.6s ease-in-out infinite}
+.muneco{bottom:4.6vh;left:34.5vw;height:14vh}
+.farol{bottom:4.6vh;left:42vw;height:11vh}
+.remolcador{bottom:3.6vh;right:28vw;width:19vw}
+.remolcador .barco{animation:bote 3.5s ease-in-out infinite;transform-origin:180px 170px}
+@keyframes bote{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(3px)}}
+.remolcador .olas{animation:olas 4s linear infinite}
+@keyframes olas{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.bombitas circle{animation:tw 1.8s ease-in-out infinite}
+.farol .llama{animation:llama 1.4s ease-in-out infinite alternate;transform-origin:60px 118px}
+@keyframes llama{from{transform:scale(1,1)}to{transform:scale(.85,1.12)}}
+
+.wrap{position:relative;z-index:4;height:100%;display:grid;grid-template-columns:23vw 1fr 23vw;align-items:center;padding:0 3.5vw}
+.col{display:flex;flex-direction:column;gap:1.5vh;margin-top:2vh}
+.val{position:relative;background:#FFFDF8;border:1.5px solid var(--oro);border-radius:14px;padding:1.45vh 1vw 1.45vh 3.6vw;
+  font-weight:800;letter-spacing:.13em;font-size:2.15vh;color:var(--c);box-shadow:0 4px 12px rgba(110,60,20,.08);animation:brillo 7s infinite}
+.val::before{content:"";position:absolute;left:1.2vw;top:50%;width:1.6vh;height:1.6vh;margin-top:-.8vh;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff 0 15%,var(--c) 40%);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--oro)}
+@keyframes brillo{0%,86%,100%{transform:scale(1)}92%{transform:scale(1.05);box-shadow:0 0 22px var(--c)}}
+.col.der .val{padding:1.9vh 3.6vw 1.9vh 1vw;text-align:right}
+.col.der .val::before{left:auto;right:1.2vw}
+
+.centro{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:9vh}
+.lhg{height:8.5vh;margin-bottom:1vh}
+.g1{font-family:'Great Vibes',cursive;font-weight:400;font-size:15vh;line-height:1.15;height:17vh;white-space:nowrap;transition:opacity .8s,transform .8s;color:var(--bordo);text-shadow:0 2px 0 rgba(201,162,74,.35)}
+.g1.out{opacity:0;transform:translateY(1vh) scale(.97)}
+.otros{font-family:'Playfair Display',serif;font-style:italic;font-size:3.4vh;color:var(--teal);margin-top:.6vh}
+.otros span{color:var(--oro);font-style:normal;margin:0 .8vw}
+.div{display:flex;align-items:center;gap:1vw;width:60%;margin:2vh 0 1.6vh}
+.div i{flex:1;height:1.5px;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+.div b{width:1.2vh;height:1.2vh;background:var(--oro);transform:rotate(45deg)}
+.msg{font-family:'Playfair Display',serif;font-size:2.55vh;line-height:1.55;max-width:46vw;color:var(--txt)}
+.firma{margin-top:2.2vh;font-weight:800;letter-spacing:.55em;font-size:2.5vh;color:var(--bordo);padding-left:.55em}
+.cultura{height:5.5vh;margin-top:1.4vh}
 </style>
 </head>
 <body>
-<div class="lights" id="lights"></div>
 <canvas id="snow"></canvas>
+<div id="colgantes"></div>
+
+<!-- Moño con campana -->
+<svg class="deco mono" viewBox="0 0 400 270">
+  <g stroke="#C9A24A" stroke-width="3" stroke-linejoin="round">
+    <path d="M188 112 C172 160 150 205 118 250 L150 236 L163 262 C186 205 199 155 206 115 Z" fill="#7E1534"/>
+    <path d="M212 112 C228 160 250 205 282 250 L250 236 L237 262 C214 205 201 155 194 115 Z" fill="#7E1534"/>
+    <path d="M200 96 C160 38 70 6 44 54 C22 96 96 132 200 112 Z" fill="#9B1D3F"/>
+    <path d="M200 96 C240 38 330 6 356 54 C378 96 304 132 200 112 Z" fill="#9B1D3F"/>
+  </g>
+  <g fill="none" stroke="#E9C86A" stroke-width="2" opacity=".9">
+    <path d="M196 102 C150 70 100 52 72 62"/><path d="M204 102 C250 70 300 52 328 62"/>
+    <path d="M60 60 C70 95 140 110 190 108" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="3"/>
+    <path d="M340 60 C330 95 260 110 210 108" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="3"/>
+  </g>
+  <rect x="182" y="86" width="36" height="36" rx="9" fill="#6E1130" stroke="#C9A24A" stroke-width="3"/>
+  <circle cx="200" cy="104" r="5" fill="#E9C86A"/>
+  <g class="campana">
+    <line x1="200" y1="122" x2="200" y2="160" stroke="#C9A24A" stroke-width="2.5"/>
+    <path d="M200 158 C186 158 182 172 181 186 C180 196 174 200 172 204 L228 204 C226 200 220 196 219 186 C218 172 214 158 200 158 Z" fill="#E9C86A" stroke="#9A6A16" stroke-width="2"/>
+    <circle cx="200" cy="208" r="5" fill="#9A6A16"/>
+    <path d="M188 170 C186 178 186 186 186 192" stroke="#FFF6D6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+  </g>
+</svg>
+
+<!-- Acebo esquinas -->
+<svg class="deco acebo-i" viewBox="0 0 240 170"><g id="acebo">
+  <g stroke="#C9A24A" stroke-width="1.6" stroke-linejoin="round">
+    <path transform="translate(110 70) rotate(-150)" d="M0 0 C10 -10 20 -6 25 -15 C31 -6 42 -8 46 -17 C51 -7 62 -7 68 -15 C71 -5 82 -1 92 0 C82 3 71 5 68 15 C62 7 51 7 46 17 C42 8 31 6 25 15 C20 6 10 10 0 0 Z" fill="#1F5C5A"/>
+    <path transform="translate(118 74) rotate(-40)" d="M0 0 C10 -10 20 -6 25 -15 C31 -6 42 -8 46 -17 C51 -7 62 -7 68 -15 C71 -5 82 -1 92 0 C82 3 71 5 68 15 C62 7 51 7 46 17 C42 8 31 6 25 15 C20 6 10 10 0 0 Z" fill="#2A7470"/>
+    <path transform="translate(114 80) rotate(95)" d="M0 0 C10 -10 20 -6 25 -15 C31 -6 42 -8 46 -17 C51 -7 62 -7 68 -15 C71 -5 82 -1 92 0 C82 3 71 5 68 15 C62 7 51 7 46 17 C42 8 31 6 25 15 C20 6 10 10 0 0 Z" fill="#174A48"/>
+  </g>
+  <g stroke="#E9C86A" stroke-width="1.2" fill="none" opacity=".8">
+    <line x1="110" y1="70" x2="30" y2="24"/><line x1="118" y1="74" x2="188" y2="15"/><line x1="114" y1="80" x2="106" y2="171"/>
+  </g>
+  <circle cx="112" cy="84" r="11" fill="#C8102E" stroke="#7A0E1C" stroke-width="2"/><circle cx="128" cy="78" r="10" fill="#D7263D" stroke="#7A0E1C" stroke-width="2"/><circle cx="122" cy="95" r="10" fill="#B50F28" stroke="#7A0E1C" stroke-width="2"/>
+  <circle cx="108" cy="80" r="3" fill="#fff" opacity=".6"/><circle cx="125" cy="74" r="3" fill="#fff" opacity=".6"/>
+</g></svg>
+<svg class="deco acebo-d" viewBox="0 0 240 170"><use href="#acebo"/></svg>
+
+
+
+
+<!-- Trineo con renos -->
+<svg class="deco renos" viewBox="0 0 760 200">
+  <g transform="translate(0 30)">
+  <ellipse cx="150" cy="58" rx="62" ry="34" fill="#1F5C5A" stroke="#C9A24A" stroke-width="2.5"/>
+  <path d="M120 40 L135 15 L150 38 Z" fill="#E9C86A" stroke="#9A6A16" stroke-width="1.5"/>
+  <rect x="150" y="30" width="34" height="28" fill="#9B1D3F" stroke="#C9A24A" stroke-width="2"/><line x1="167" y1="30" x2="167" y2="58" stroke="#E9C86A" stroke-width="3"/>
+  <path d="M48 70 C40 30 70 18 92 34 L96 72 Z" fill="#6E1130" stroke="#C9A24A" stroke-width="2.5"/>
+  <path d="M46 70 L248 70 C268 70 272 102 256 120 L78 120 C56 120 42 100 46 70 Z" fill="#9B1D3F" stroke="#C9A24A" stroke-width="3"/>
+  <path d="M70 92 C100 80 130 104 160 92 C190 80 220 104 245 92" stroke="#E9C86A" stroke-width="2.5" fill="none"/>
+  <circle cx="160" cy="92" r="6" fill="#E9C86A"/>
+  <g stroke="#C9A24A" stroke-width="5" fill="none" stroke-linecap="round">
+    <line x1="95" y1="120" x2="88" y2="152"/><line x1="220" y1="120" x2="228" y2="152"/>
+    <path d="M22 152 L262 152 C292 152 302 128 286 112"/>
+  </g>
+  </g>
+  <path d="M262 112 C330 120 380 100 412 96 C470 90 520 96 592 92" stroke="#C9A24A" stroke-width="2.5" fill="none"/>
+  <g transform="translate(330 22)"><g class="reno">
+    <g stroke="#5A3A1E" stroke-width="2" stroke-linecap="round">
+      <path d="M58 108 L44 150 L50 152 L64 112 Z" fill="#7A4E26"/><path d="M76 112 L70 158 L77 158 L84 114 Z" fill="#7A4E26"/>
+      <path d="M124 112 L140 152 L146 148 L134 110 Z" fill="#7A4E26"/><path d="M142 106 L166 138 L171 132 L150 104 Z" fill="#7A4E26"/>
+    </g>
+    <circle cx="44" cy="152" r="4" fill="#3A2614"/><circle cx="73" cy="160" r="4" fill="#3A2614"/><circle cx="143" cy="152" r="4" fill="#3A2614"/><circle cx="170" cy="136" r="4" fill="#3A2614"/>
+    <ellipse cx="100" cy="96" rx="58" ry="27" fill="#8B5A2B" stroke="#5A3A1E" stroke-width="2"/>
+    <ellipse cx="102" cy="108" rx="40" ry="11" fill="#C89A6A"/>
+    <ellipse cx="42" cy="86" rx="9" ry="6" fill="#E9D3B0"/>
+    <path d="M138 86 L160 42 L178 50 L160 98 Z" fill="#8B5A2B" stroke="#5A3A1E" stroke-width="2"/>
+    <ellipse cx="174" cy="44" rx="21" ry="13" transform="rotate(18 174 44)" fill="#8B5A2B" stroke="#5A3A1E" stroke-width="2"/>
+    <ellipse cx="160" cy="34" rx="8" ry="4" transform="rotate(-30 160 34)" fill="#C89A6A"/>
+    <circle cx="176" cy="40" r="3" fill="#2A1A10"/>
+    <circle class="nariz" cx="194" cy="52" r="6.5" fill="#E02B2B"/>
+    <g fill="none" stroke="#C9A24A" stroke-width="4" stroke-linecap="round">
+      <path d="M166 32 C160 16 152 8 140 4"/><path d="M158 20 C150 18 146 22 142 26"/><path d="M152 12 C156 4 160 2 164 0"/>
+      <path d="M174 30 C176 14 184 6 196 2"/><path d="M178 18 C186 18 190 20 194 24"/>
+    </g>
+    <path d="M140 76 C146 84 150 92 152 98" stroke="#9B1D3F" stroke-width="8" fill="none"/>
+    <path d="M70 72 L74 122" stroke="#9B1D3F" stroke-width="9"/>
+    <g fill="#E9C86A" stroke="#9A6A16" stroke-width="1.2"><circle cx="72" cy="84" r="4.5"/><circle cx="73" cy="98" r="4.5"/><circle cx="74" cy="112" r="4.5"/><circle cx="148" cy="90" r="4"/></g>
+  </g></g>
+  <g transform="translate(525 14)"><g class="reno">
+    <g stroke="#5A3A1E" stroke-width="2" stroke-linecap="round">
+      <path d="M58 108 L44 150 L50 152 L64 112 Z" fill="#7A4E26"/><path d="M76 112 L70 158 L77 158 L84 114 Z" fill="#7A4E26"/>
+      <path d="M124 112 L140 152 L146 148 L134 110 Z" fill="#7A4E26"/><path d="M142 106 L166 138 L171 132 L150 104 Z" fill="#7A4E26"/>
+    </g>
+    <circle cx="44" cy="152" r="4" fill="#3A2614"/><circle cx="73" cy="160" r="4" fill="#3A2614"/><circle cx="143" cy="152" r="4" fill="#3A2614"/><circle cx="170" cy="136" r="4" fill="#3A2614"/>
+    <ellipse cx="100" cy="96" rx="58" ry="27" fill="#8B5A2B" stroke="#5A3A1E" stroke-width="2"/>
+    <ellipse cx="102" cy="108" rx="40" ry="11" fill="#C89A6A"/>
+    <ellipse cx="42" cy="86" rx="9" ry="6" fill="#E9D3B0"/>
+    <path d="M138 86 L160 42 L178 50 L160 98 Z" fill="#8B5A2B" stroke="#5A3A1E" stroke-width="2"/>
+    <ellipse cx="174" cy="44" rx="21" ry="13" transform="rotate(18 174 44)" fill="#8B5A2B" stroke="#5A3A1E" stroke-width="2"/>
+    <ellipse cx="160" cy="34" rx="8" ry="4" transform="rotate(-30 160 34)" fill="#C89A6A"/>
+    <circle cx="176" cy="40" r="3" fill="#2A1A10"/>
+    <circle class="nariz" cx="194" cy="52" r="6.5" fill="#E02B2B"/>
+    <g fill="none" stroke="#C9A24A" stroke-width="4" stroke-linecap="round">
+      <path d="M166 32 C160 16 152 8 140 4"/><path d="M158 20 C150 18 146 22 142 26"/><path d="M152 12 C156 4 160 2 164 0"/>
+      <path d="M174 30 C176 14 184 6 196 2"/><path d="M178 18 C186 18 190 20 194 24"/>
+    </g>
+    <path d="M140 76 C146 84 150 92 152 98" stroke="#9B1D3F" stroke-width="8" fill="none"/>
+    <path d="M70 72 L74 122" stroke="#9B1D3F" stroke-width="9"/>
+    <g fill="#E9C86A" stroke="#9A6A16" stroke-width="1.2"><circle cx="72" cy="84" r="4.5"/><circle cx="73" cy="98" r="4.5"/><circle cx="74" cy="112" r="4.5"/><circle cx="148" cy="90" r="4"/></g>
+  </g></g>
+</svg>
+
+<!-- Remolcador decorado -->
+<svg class="deco remolcador" viewBox="0 0 380 230">
+  <g class="barco">
+    <line x1="205" y1="48" x2="205" y2="8" stroke="#1F5C5A" stroke-width="4"/>
+    <path d="M24 122 Q110 40 205 10 Q280 40 336 122" fill="none" stroke="#5A3A1E" stroke-width="1.2"/>
+    <g class="bombitas"></g>
+    <path d="M22 122 L338 122 L318 170 L58 170 Q30 156 22 122 Z" fill="#9B1D3F" stroke="#C9A24A" stroke-width="3"/>
+    <rect x="30" y="156" width="296" height="8" fill="#6E1130"/>
+    <g fill="#2B2B2B" stroke="#555" stroke-width="2"><circle cx="70" cy="136" r="9"/><circle cx="120" cy="136" r="9"/><circle cx="170" cy="136" r="9"/><circle cx="220" cy="136" r="9"/><circle cx="270" cy="136" r="9"/><circle cx="314" cy="136" r="9"/></g>
+    <rect x="130" y="84" width="140" height="38" rx="3" fill="#FFF3D6" stroke="#1F5C5A" stroke-width="3"/>
+    <g fill="#1F5C5A"><rect x="142" y="94" width="14" height="12" rx="2"/><rect x="164" y="94" width="14" height="12" rx="2"/><rect x="222" y="94" width="14" height="12" rx="2"/><rect x="244" y="94" width="14" height="12" rx="2"/></g>
+    <rect x="168" y="50" width="76" height="34" rx="3" fill="#FFF3D6" stroke="#1F5C5A" stroke-width="3"/>
+    <rect x="160" y="42" width="92" height="10" rx="3" fill="#1F5C5A" stroke="#C9A24A" stroke-width="2"/>
+    <g fill="#9BD3E8" stroke="#1F5C5A" stroke-width="1.5"><rect x="176" y="58" width="16" height="14"/><rect x="198" y="58" width="16" height="14"/><rect x="220" y="58" width="16" height="14"/></g>
+    <circle cx="206" cy="100" r="13" fill="none" stroke="#2E7B44" stroke-width="7"/>
+    <g fill="#C8102E"><circle cx="198" cy="92" r="2.5"/><circle cx="214" cy="94" r="2.5"/><circle cx="200" cy="110" r="2.5"/><circle cx="214" cy="108" r="2.5"/></g>
+    <path d="M206 112 C200 118 196 120 194 124 M206 112 C212 118 216 120 218 124" stroke="#C8102E" stroke-width="3" fill="none"/>
+    <rect x="262" y="40" width="24" height="44" fill="#1F5C5A" stroke="#C9A24A" stroke-width="2"/>
+    <rect x="262" y="54" width="24" height="9" fill="#E8500A"/>
+    <path d="M258 42 C262 18 282 10 300 22 L292 26 C286 20 276 24 290 42 Z" fill="#C8102E"/>
+    <rect x="256" y="38" width="36" height="7" rx="3" fill="#FFFFFF"/><circle cx="300" cy="24" r="6" fill="#FFFFFF"/>
+    <path d="M300 84 L316 122 L284 122 Z" fill="#2E7B44" stroke="#C9A24A" stroke-width="1.5"/>
+    <polygon points="300,72 303,80 311,80 305,85 307,93 300,88 293,93 295,85 289,80 297,80" fill="#E9C86A"/>
+    <circle cx="296" cy="104" r="2.5" fill="#C8102E"/><circle cx="305" cy="112" r="2.5" fill="#E9C86A"/>
+    <text x="236" y="155" font-family="Montserrat,Arial" font-weight="800" font-size="11" fill="#E9C86A" letter-spacing="2">LHG</text>
+  </g>
+  <g class="olas" fill="none" stroke-linecap="round">
+    <path d="M0 178 Q20 170 40 178 T80 178 T120 178 T160 178 T200 178 T240 178 T280 178 T320 178 T360 178 T400 178" stroke="#2A7470" stroke-width="4"/>
+    <path d="M-20 194 Q0 186 20 194 T60 194 T100 194 T140 194 T180 194 T220 194 T260 194 T300 194 T340 194 T380 194" stroke="#7FB8B4" stroke-width="3"/>
+  </g>
+</svg>
+
+<!-- Muñeco de nieve -->
+<svg class="deco muneco" viewBox="0 0 160 220">
+  <ellipse cx="80" cy="212" rx="62" ry="7" fill="#E9DCC0"/>
+  <circle cx="80" cy="160" r="50" fill="#FFFFFF" stroke="#C9A24A" stroke-width="2.5"/>
+  <circle cx="80" cy="88" r="36" fill="#FFFFFF" stroke="#C9A24A" stroke-width="2.5"/>
+  <circle cx="80" cy="140" r="4.5" fill="#6E1130"/><circle cx="80" cy="160" r="4.5" fill="#6E1130"/><circle cx="80" cy="180" r="4.5" fill="#6E1130"/>
+  <path d="M46 112 C62 122 98 122 114 112 L116 124 C98 132 62 132 44 124 Z" fill="#9B1D3F" stroke="#C9A24A" stroke-width="1.5"/>
+  <path d="M100 120 L108 152 L94 150 L92 124 Z" fill="#9B1D3F" stroke="#C9A24A" stroke-width="1.5"/>
+  <circle cx="68" cy="82" r="4" fill="#3A2A2A"/><circle cx="92" cy="82" r="4" fill="#3A2A2A"/>
+  <path d="M80 90 L104 96 L80 98 Z" fill="#E8792B"/>
+  <path d="M66 102 Q80 110 94 102" stroke="#3A2A2A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <rect x="50" y="48" width="60" height="8" rx="3" fill="#174A48"/><rect x="58" y="12" width="44" height="40" rx="4" fill="#1F5C5A" stroke="#C9A24A" stroke-width="2"/>
+  <rect x="58" y="38" width="44" height="7" fill="#9B1D3F"/>
+  <g stroke="#6B4423" stroke-width="4" stroke-linecap="round"><line x1="34" y1="150" x2="4" y2="126"/><line x1="14" y1="134" x2="8" y2="120"/><line x1="126" y1="150" x2="156" y2="126"/><line x1="146" y1="134" x2="152" y2="120"/></g>
+</svg>
+
+
+<!-- Farol -->
+<svg class="deco farol" viewBox="0 0 120 210">
+  <path d="M60 6 C46 6 46 22 60 22 C74 22 74 6 60 6 Z" fill="none" stroke="#C9A24A" stroke-width="3"/>
+  <path d="M30 40 L90 40 L80 24 L40 24 Z" fill="#1F5C5A" stroke="#C9A24A" stroke-width="2.5"/>
+  <rect x="34" y="40" width="52" height="110" rx="4" fill="#FFF3C9" stroke="#1F5C5A" stroke-width="6"/>
+  <line x1="60" y1="40" x2="60" y2="150" stroke="#1F5C5A" stroke-width="3"/>
+  <ellipse class="llama" cx="60" cy="102" rx="9" ry="16" fill="#F7B32B"/><ellipse cx="60" cy="106" rx="4" ry="8" fill="#FFF1B8"/>
+  <rect x="26" y="150" width="68" height="14" rx="3" fill="#1F5C5A" stroke="#C9A24A" stroke-width="2.5"/>
+  <g stroke="#C9A24A" stroke-width="1.6"><path transform="translate(70 168) rotate(-20)" d="M0 0 C6 -6 12 -4 15 -9 C18 -4 25 -5 28 -10 C31 -4 38 -4 41 -9 C43 -3 49 0 55 0 C49 2 43 3 41 9 C38 4 31 4 28 10 C25 5 18 4 15 9 C12 4 6 6 0 0 Z" fill="#1F5C5A"/>
+  <path transform="translate(50 168) rotate(200)" d="M0 0 C6 -6 12 -4 15 -9 C18 -4 25 -5 28 -10 C31 -4 38 -4 41 -9 C43 -3 49 0 55 0 C49 2 43 3 41 9 C38 4 31 4 28 10 C25 5 18 4 15 9 C12 4 6 6 0 0 Z" fill="#2A7470"/></g>
+  <circle cx="56" cy="172" r="7" fill="#C8102E"/><circle cx="66" cy="174" r="6.5" fill="#D7263D"/>
+</svg>
+
+
+<!-- Árbol grande -->
+<svg class="deco arbolg" viewBox="0 0 420 620">
+  <g stroke="#C9A24A" stroke-width="3" stroke-linejoin="round">
+    <rect x="190" y="520" width="40" height="52" fill="#6B4423"/>
+    <path d="M210 330 L380 530 L40 530 Z" fill="#174A48"/>
+    <path d="M210 250 L355 430 L65 430 Z" fill="#1F5C5A"/>
+    <path d="M210 175 L330 335 L90 335 Z" fill="#256B68"/>
+    <path d="M210 105 L300 245 L120 245 Z" fill="#2B7672"/>
+    <path d="M210 48 L268 160 L152 160 Z" fill="#33847F"/>
+  </g>
+  <g fill="none" stroke="#E9C86A" stroke-width="3">
+    <path d="M168 132 C190 148 232 148 254 128"/><path d="M135 212 C175 236 250 236 286 206"/>
+    <path d="M108 302 C160 330 262 330 312 296"/><path d="M86 398 C150 432 272 432 334 392"/><path d="M62 494 C140 536 282 536 358 488"/>
+  </g>
+  <g class="bolas"></g>
+  <g class="luces"></g>
+  <polygon class="estrella-top" points="210,0 222,30 254,30 228,48 238,80 210,61 182,80 192,48 166,30 198,30" fill="#E9C86A" stroke="#9A6A16" stroke-width="2"/>
+  <g stroke="#C9A24A" stroke-width="2.5">
+    <rect x="70" y="540" width="80" height="66" fill="#9B1D3F"/><rect x="103" y="540" width="14" height="66" fill="#E9C86A" stroke="none"/><rect x="70" y="566" width="80" height="13" fill="#E9C86A" stroke="none"/>
+    <path d="M110 540 C88 512 76 532 110 540 C144 532 132 512 110 540 Z" fill="#E9C86A"/>
+    <rect x="160" y="566" width="60" height="40" fill="#E9C86A"/><rect x="184" y="566" width="12" height="40" fill="#1F5C5A" stroke="none"/>
+    <path d="M190 566 C175 548 166 560 190 566 C214 560 205 548 190 566 Z" fill="#1F5C5A"/>
+    <rect x="232" y="548" width="74" height="58" fill="#1F5C5A"/><rect x="262" y="548" width="13" height="58" fill="#9B1D3F" stroke="none"/><rect x="232" y="570" width="74" height="12" fill="#9B1D3F" stroke="none"/>
+    <path d="M268 548 C250 526 240 542 268 548 C296 542 286 526 268 548 Z" fill="#9B1D3F"/>
+    <rect x="316" y="574" width="50" height="32" fill="#9B1D3F"/><rect x="336" y="574" width="10" height="32" fill="#E9C86A" stroke="none"/>
+  </g>
+</svg>
+
+<!-- Borde inferior -->
+<svg class="deco borde" viewBox="0 0 1000 20" preserveAspectRatio="none">
+  <line x1="20" y1="10" x2="470" y2="10" stroke="#C9A24A" stroke-width="1.5"/><line x1="530" y1="10" x2="980" y2="10" stroke="#C9A24A" stroke-width="1.5"/>
+  <polygon points="500,2 510,10 500,18 490,10" fill="#C9A24A"/><polygon points="478,6 484,10 478,14 472,10" fill="#C9A24A"/><polygon points="522,6 528,10 522,14 516,10" fill="#C9A24A"/>
+  <circle cx="14" cy="10" r="4" fill="#C9A24A"/><circle cx="986" cy="10" r="4" fill="#C9A24A"/>
+</svg>
+
 <div class="wrap">
   <div class="col izq">
-    <div class="val" style="--c:#4A7BD0;animation-delay:0s">ACTITUD DE DUEÑO</div>
-    <div class="val" style="--c:#ED7D31;animation-delay:1s">DISPONIBILIDAD</div>
-    <div class="val" style="--c:#12AEBA;animation-delay:2s">SIMPLICIDAD</div>
-    <div class="val" style="--c:#E0262C;animation-delay:3s">FRANQUEZA</div>
+    <div class="val" style="--c:#2F62B8;animation-delay:0s">ACTITUD DE DUEÑO</div>
+    <div class="val" style="--c:#D9641E;animation-delay:1s">DISPONIBILIDAD</div>
+    <div class="val" style="--c:#0E8F99;animation-delay:2s">SIMPLICIDAD</div>
+    <div class="val" style="--c:#C8102E;animation-delay:3s">FRANQUEZA</div>
+    <div class="val" style="--c:#2F62B8;animation-delay:4s">HUMILDAD</div>
+    <div class="val" style="--c:#D9A000;animation-delay:5s">DISCIPLINA</div>
+    <div class="val" style="--c:#4F8F2A;animation-delay:6s">DETERMINACIÓN</div>
   </div>
   <div class="centro">
-    <img class="lhgtop" src="logo_lhg.png" alt="Lhg Mining" onerror="this.style.display='none'">
-    <div class="tree">🎄</div>
-    <div class="g g1">Feliz Navidad</div>
-    <div class="g g2">Feliz Natal</div>
-    <div class="g g3">Merry Christmas</div>
-    <div class="g g4">Vy'apavẽ arareñóire</div>
-    <div class="sep"></div>
+    <img class="lhg" src="logo_lhg.png" alt="Lhg Mining" onerror="this.style.display='none'">
+    <div class="g1" id="saludo">Feliz Navidad</div>
+    <div class="div"><i></i><b></b><i></i></div>
     <p class="msg">Que la magia de esta Navidad llene sus hogares de paz, amor y alegría.
-    Gracias por compartir este año con nosotros: que el 2027 nos encuentre unidos,
-    con salud, esperanza y muchos sueños por cumplir. ✨</p>
-    <div class="firma">Mantenimiento</div>
+      Gracias por compartir este año con nosotros: que el 2027 nos encuentre unidos,
+      con salud, esperanza y muchos sueños por cumplir.</p>
+    <div class="firma">MANTENIMIENTO</div>
     <img class="cultura" src="cultura_lhg.png" alt="Cultura Lhg" onerror="this.style.display='none'">
   </div>
-  <div class="col der">
-    <div class="val" style="--c:#4A7BD0;animation-delay:4s">HUMILDAD</div>
-    <div class="val" style="--c:#F5A30A;animation-delay:5s">DISCIPLINA</div>
-    <div class="val" style="--c:#7DB548;animation-delay:6s">DETERMINACIÓN</div>
-  </div>
+  <div></div>
 </div>
+
+<script src="deco.js"></script>
 <script>
-(function(){ var c=document.getElementById("lights"); for(var i=0;i<28;i++) c.appendChild(document.createElement("span")); })();
-(function(){
-  var cv=document.getElementById("snow"), cx=cv.getContext("2d"), f=[];
-  function rs(){ cv.width=innerWidth; cv.height=innerHeight; }
-  addEventListener("resize",rs); rs();
-  for(var i=0;i<140;i++) f.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*3,v:.4+Math.random()*1.2,d:Math.random()*6});
-  (function loop(){
-    cx.clearRect(0,0,cv.width,cv.height);
-    cx.fillStyle="rgba(140,165,200,.75)";
-    for(var i=0;i<f.length;i++){ var p=f[i]; p.y+=p.v; p.d+=.01; p.x+=Math.sin(p.d)*.5;
-      if(p.y>cv.height){p.y=-5;p.x=Math.random()*cv.width;}
-      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fill(); }
-    requestAnimationFrame(loop);
-  })();
+var C = [
+  [17,10,5,"rojo","liso",true],[24,5,4,"oro","copo",false],[31,13,4.5,"rojo","rayas",true],
+  [69,13,4.5,"rojo","rayas",true],[76,5,4,"oro","copo",false],[83,10,5,"rojo","liso",true]
+];
+var cont=document.getElementById("colgantes");
+C.forEach(function(c){ cont.appendChild(DECO.colgante(c[0]+"vw", c[1], c[2], DECO.esfera(c[3],c[4]), c[5], 0)); });
+(function(){ var g=document.querySelector(".bombitas"), cols=["#E02B2B","#F7C948","#2ECC71","#3FA9F5"], h="";
+  function q(p0,p1,p2,t){return (1-t)*(1-t)*p0+2*(1-t)*t*p1+t*t*p2;}
+  for(var i=0;i<=26;i++){ var t=i/26, seg=t<.5, u=seg?t*2:(t-.5)*2;
+    var x=seg?q(24,110,205,u):q(205,280,336,u), y=seg?q(122,40,10,u):q(10,40,122,u);
+    h+='<circle cx="'+x.toFixed(1)+'" cy="'+(y+3).toFixed(1)+'" r="4.2" fill="'+cols[i%4]+'" style="animation-delay:-'+(i%4*.45)+'s"/>'; }
+  g.innerHTML=h; })();
+(function(){ var b="",l="",cols=["#C8102E","#E9C86A","#9B1D3F","#E9C86A","#C8102E","#2E7FD1"],lc=["#FF5A5A","#FFE27A","#7DF0A0","#8FD3FF"];
+  var tiers=[[48,160,58],[105,245,90],[175,335,120],[250,430,145],[330,530,170]];
+  tiers.forEach(function(t,ti){ for(var k=0;k<4+ti;k++){ var y=t[0]+(t[1]-t[0])*(0.45+Math.random()*0.5), half=t[2]*(y-t[0])/(t[1]-t[0])*0.85, x=210+(Math.random()*2-1)*half, c=cols[(k+ti)%cols.length];
+      b+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="9" fill="'+c+'" stroke="#9A6A16" stroke-width="1.2"/><circle cx="'+(x-3).toFixed(0)+'" cy="'+(y-3).toFixed(0)+'" r="2.6" fill="#fff" opacity=".6"/>'; }
+    for(var m=0;m<6+ti*2;m++){ var yy=t[0]+(t[1]-t[0])*(0.3+Math.random()*0.65), hh=t[2]*(yy-t[0])/(t[1]-t[0])*0.9, xx=210+(Math.random()*2-1)*hh;
+      l+='<circle cx="'+xx.toFixed(0)+'" cy="'+yy.toFixed(0)+'" r="3.4" fill="'+lc[m%4]+'" style="animation-delay:-'+(Math.random()*1.8).toFixed(2)+'s"/>'; } });
+  document.querySelector(".arbolg .bolas").innerHTML=b; document.querySelector(".arbolg .luces").innerHTML=l; })();
+DECO.nieve(document.getElementById("snow"), "rgba(201,162,74,.35)", 70);
+var SALUDOS=["Feliz Navidad","Feliz Natal","Merry Christmas","Vy\u2019apav\u1EBD Navidad"], SEG_SALUDO=5;
+(function(){ var i=0,h=document.getElementById("saludo");
+  setInterval(function(){ h.classList.add("out"); setTimeout(function(){ i=(i+1)%SALUDOS.length; h.textContent=SALUDOS[i]; h.classList.remove("out"); },800); }, SEG_SALUDO*1000);
 })();
 </script>
 </body>
